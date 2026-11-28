@@ -21,7 +21,7 @@
       "tamano_fragmento": 300,
       "k": 2,
       "fragmentos": 817,
-      "precision": 0.583,
+      "precision": 0.625,
       "exhaustividad": 1.0
     },
     {
@@ -37,7 +37,7 @@
       "tamano_fragmento": 300,
       "k": 3,
       "fragmentos": 817,
-      "precision": 0.389,
+      "precision": 0.417,
       "exhaustividad": 1.0
     },
     {
@@ -53,7 +53,7 @@
       "tamano_fragmento": 300,
       "k": 4,
       "fragmentos": 817,
-      "precision": 0.292,
+      "precision": 0.312,
       "exhaustividad": 1.0
     },
     {
@@ -141,8 +141,8 @@
       "tamano_fragmento": 800,
       "k": 1,
       "fragmentos": 341,
-      "precision": 0.75,
-      "exhaustividad": 0.75
+      "precision": 0.667,
+      "exhaustividad": 0.667
     },
     {
       "conjunto": "semilla",
@@ -194,15 +194,18 @@
     }
   ],
   "flujo": {
-    "modo": "SIMULADO (proveedor mock, sin llamadas a API)",
+    "modo": "REAL (proveedor deepseek, modelo deepseek-chat)",
     "consultas": 24,
-    "latencia_media_s": 0.0028,
-    "latencia_max_s": 0.0054,
-    "tokens_entrada_medios": 334,
-    "tokens_salida_medios": 74,
+    "consultas_con_error": 0,
+    "costo_real_usd_total": 0.00321412,
+    "costo_real_usd_por_consulta": 0.00013392,
+    "latencia_media_s": 1.325,
+    "latencia_max_s": 2.2446,
+    "tokens_entrada_medios": 405,
+    "tokens_salida_medios": 49,
     "costo_proyectado_usd_por_consulta": {
-      "gemini": 0.00028575,
-      "deepseek": 0.0001248
+      "gemini": 0.0002436,
+      "deepseek": 0.00013392
     }
   }
 }

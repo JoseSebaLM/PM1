@@ -1,5 +1,5 @@
 # Dos servicios: api (FastAPI + RAG) e interfaz (página mínima que consume la API).
-# Sin claves: el proveedor es mock. Para otro proveedor, usa variables de entorno del host (nunca en este archivo).
+# Sin claves: el proveedor es mock. Para DeepSeek, define LLM_PROVEEDOR y DEEPSEEK_API_KEY en el entorno o en .env (Compose lo lee); aquí solo se pasan, nunca se escriben.
 # Docker Compose: dos servicios.
 services:
   api:
@@ -7,6 +7,8 @@ services:
     image: pm1-api:gate3
     environment:
       LLM_PROVEEDOR: ${LLM_PROVEEDOR:-mock}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODELO: ${DEEPSEEK_MODELO:-deepseek-chat}
     ports:
       - "8000:8000"
     volumes:

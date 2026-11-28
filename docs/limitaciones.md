@@ -20,15 +20,15 @@
 
 ## LIM-04. No se comprueba que la respuesta esté respaldada por el contexto
 
-- Origen: no existe comprobación de fundamentación en la salida; con el modelo simulado la respuesta son frases del contexto, pero con un modelo real podría agregar contenido.
+- Origen: no existe comprobación de fundamentación en la salida. Con el modelo simulado la respuesta son frases del contexto, pero DeepSeek redacta y podría agregar contenido que el material no trae.
 - Riesgo: R-04.
-- Decisión: pendiente antes de usar un modelo real.
+- Decisión: aceptada con mitigación parcial (el prompt limita al contexto y exige `NO_ENCONTRADO`; se eliminan las citas a archivos no recuperados); la comprobación de fundamentación queda pendiente.
 
-## LIM-05. El modelo es simulado y el corpus es propio
+## LIM-05. El modelo real es un servicio externo y el corpus de la demo es propio
 
-- Origen: sin crédito de API; el corpus de la demo es `corpus/semilla` (8 resúmenes propios). El material oficial del DEMRE queda fuera del repositorio y de la imagen.
-- Riesgo: R-08.
-- Decisión: las cifras de latencia y costo no son de un modelo real.
+- Origen: la demo usa DeepSeek (`LLM_PROVEEDOR=deepseek`), que recibe la pregunta (con los datos personales redactados) y los fragmentos recuperados; el proveedor simulado `mock` queda como respaldo sin costo ni red. El corpus del repositorio y de la imagen es `corpus/semilla` (8 resúmenes propios); el material oficial del DEMRE solo se usa en local y queda fuera del repositorio y de la imagen.
+- Riesgo: R-07 y R-08.
+- Decisión: aceptada; el costo y la latencia reales salen de `logs/consumo.jsonl` y de `docs/medicion_rag.json` (campo `modo`). Las pruebas automáticas usan `mock` para no depender de la red ni de una clave.
 
 ## LIM-06. El diagrama de arquitectura está en Mermaid y no como imagen PNG
 

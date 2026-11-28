@@ -54,7 +54,7 @@ RIESGOS = [
      "evidencia": ["tests/test_cliente.py::test_agota_intentos_y_propaga", "tests/test_api.py::test_modelo_real_sin_llave_responde_503", "tests/test_api.py::test_un_fallo_interno_da_500_sin_filtrar_detalles"]},
     {"id": "R-07", "descripcion": "Sobrecosto por uso inesperado",
      "inherente": (2, 2), "residual": (1, 2), "estado": "aceptada",
-     "mitigacion": "Registro de tokens y costo en consumo.jsonl; largo máximo de 2.000 caracteres validado en la API; proveedor mock sin costo",
+     "mitigacion": "Registro de tokens y costo en consumo.jsonl; largo máximo de 2.000 caracteres validado en la API; con DeepSeek el costo real es de centésimas de centavo por consulta (0,000168 USD medido), y el proveedor mock no tiene costo",
      "supervision": "Revisión semanal del consumo (solo aplica con modelo real)",
      "evidencia": ["tests/test_api.py::test_casos_http[pregunta demasiado larga]"]},
     {"id": "R-08", "descripcion": "Material con derechos de autor (DEMRE) copiado al repositorio o a la imagen",

@@ -18,7 +18,7 @@ def main():
         ("COMPOSE-2 dependencia con condición de salud", "condition: service_healthy" in texto),
         ("COMPOSE-3 healthcheck en cada servicio", texto.count("healthcheck:") >= 2),
         ("COMPOSE-4 proveedor simulado por omisión", "LLM_PROVEEDOR: ${LLM_PROVEEDOR:-mock}" in texto),
-        ("COMPOSE-5 sin claves en el archivo", not re.search(r"(?i)(API_KEY|TOKEN|SECRET)\w*\s*:", texto)),
+        ("COMPOSE-5 sin claves en el archivo", not re.search(r"(?im)^\s*\w*(API_KEY|TOKEN|SECRET)\w*\s*:\s*[\"']?(?!\$\{)\S", texto)),
         ("COMPOSE-6 imagen con versión fija (sin latest)", "latest" not in texto),
         ("ENTREGA los archivos de entrega existen", all((RAIZ / a).exists() for a in ARCHIVOS)),
     ]

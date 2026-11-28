@@ -8,13 +8,13 @@ Cada estudiante de preuniversitario que prepara la PAES M1 estudiando solo acumu
 
 Lo que prometo es una respuesta breve con la fuente del material revisado, en menos de dos segundos, y que diga que no lo encontró en vez de inventar. La vara de medir no es la velocidad: es que no invente.
 
-Hasta dónde llega esta versión: ocho resúmenes propios en vez del material oficial, y un modelo simulado, no uno real.
+Hasta dónde llega esta versión: ocho resúmenes propios en vez del material oficial, y un modelo real externo, DeepSeek.
 
 ## 2. Arquitectura (2 min)
 
 Son dos contenedores: la API, hecha con FastAPI, y una interfaz mínima que espera a que la API esté sana (D-06). Todo se levanta con Docker Compose.
 
-Una pregunta cruza cuatro capas. Primero, pydantic valida el contrato, y todo error sale con la misma forma, sin repetir lo que envió la persona (D-03). Segundo, el filtro de entrada rechaza órdenes hostiles. Tercero, la recuperación busca en Chroma con embeddings por hashing, es decir, léxica y sin red (D-05). Cuarto, el modelo simulado extrae frases del material y cita la fuente.
+Una pregunta cruza cuatro capas. Primero, pydantic valida el contrato, y todo error sale con la misma forma, sin repetir lo que envió la persona (D-03). Segundo, el filtro de entrada rechaza órdenes hostiles. Tercero, la recuperación busca en Chroma con embeddings por hashing, es decir, léxica y sin red (D-05). Cuarto, el modelo responde solo con ese material y cita la fuente; en las pruebas y en la demo de respaldo es simulado.
 
 Por omisión el proveedor es simulado. Si se elige Gemini sin su clave, la API responde 503 y no cambia de modelo en silencio (D-02). Elegimos recuperar sobre material revisado y no ajustar un modelo (D-01). Indexar material nuevo no está en la API: se hace por terminal con aprobación de una persona (D-04).
 
@@ -26,7 +26,7 @@ R-04: una respuesta con un dato que el material no respalda. No hay comprobació
 
 R-09: la inyección disfrazada. El filtro rechaza los ataques que probé, pero una orden escrita con guiones entre letras lo evade (LIM-03), y la búsqueda léxica no reconoce sinónimos (LIM-01): la pregunta literal sobre el teorema de Pitágoras trae el teorema de Tales.
 
-Para ambos, la defensa de fondo es una persona que revisa lo que se indexa, y antes de usar un modelo real hay que agregar la comprobación de fundamentación. El modelo es simulado y el corpus es propio (LIM-05), y el diagrama sigue en Mermaid y no como imagen (LIM-06). En total son 6 limitaciones declaradas.
+Para ambos, la defensa de fondo es una persona que revisa lo que se indexa, y con un modelo real hay que agregar la comprobación de fundamentación. El modelo es un servicio externo y el corpus de la demo es propio (LIM-05), y el diagrama sigue en Mermaid y no como imagen (LIM-06). En total son 6 limitaciones declaradas.
 
 ## 4. Demo (2 min)
 

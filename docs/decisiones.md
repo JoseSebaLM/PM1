@@ -12,7 +12,7 @@ Cada decisión tiene su alternativa y su costo. Se citan por identificador en `d
 
 - Decisión: `LLM_PROVEEDOR=mock` por defecto; con `gemini` o `deepseek` sin clave la API responde 503 `modelo_no_disponible` y `/salud` informa el proveedor.
 - Alternativa: caer en silencio al simulado.
-- Costo: la demo no muestra calidad de un modelo real; cifras de costo y latencia son simuladas.
+- Costo: quien clona el repositorio sin clave ve el proveedor simulado, que no redacta; la calidad de un modelo real se ve configurando `LLM_PROVEEDOR=deepseek` y su clave. Las cifras reales de costo y latencia salen de `docs/medicion_rag.json` y de `logs/consumo.jsonl`.
 
 ## D-03. Un contrato en cada borde y errores con la misma forma
 

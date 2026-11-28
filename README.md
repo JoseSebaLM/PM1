@@ -6,7 +6,9 @@ Gate 1, 2 y 3 · Especialización en Desarrollo con IA Generativa (Skillnest · 
 
 Un servicio HTTP que responde dudas de matemática M1 de la PAES **citando el archivo del material revisado** del que sale la respuesta, rechaza órdenes hostiles y dice "no encontré" en vez de inventar. Es el servicio RAG del Gate 2 (`servicio_rag.py`) envuelto en una API FastAPI (`servicio/`), con imagen Docker y una interfaz mínima.
 
-**El modelo es simulado** (`LLM_PROVEEDOR=mock`, por defecto): extrae frases del material y no redacta. Las cifras de costo y latencia no son de un modelo real. El corpus de la demo es `corpus/semilla` (8 resúmenes propios). El material del DEMRE no va en el repositorio ni en la imagen.
+**Modelo.** El uso real y la demo corren con **DeepSeek** (`LLM_PROVEEDOR=deepseek`, modelo `deepseek-chat`, clave en `.env`). El proveedor simulado `mock` sigue disponible como respaldo sin costo ni red: es el valor por omisión, el que usan las pruebas automáticas y el que levanta Docker si no se indica otro; extrae frases del material y no redacta. La medición de costo y latencia (`docs/medicion_rag.json`) declara en su campo `modo` con qué proveedor se hizo. Con DeepSeek, el proveedor recibe la pregunta (con los datos personales ya redactados) y los fragmentos recuperados; nada más.
+
+**Corpus.** El del repositorio y la imagen es `corpus/semilla` (8 resúmenes propios). El material del DEMRE (`corpus/demre`) solo se usa en local para evaluar y no va en el repositorio ni en la imagen.
 
 Contenido anterior (Gate 1 con Gemini y Gate 2 por línea de comandos): [docs/README_gate1_gate2.md](docs/README_gate1_gate2.md).
 
@@ -14,7 +16,7 @@ Contenido anterior (Gate 1 con Gemini y Gate 2 por línea de comandos): [docs/RE
 
 - Python 3.11 o superior (probado con 3.13 en Linux; la imagen usa 3.12) y Git.
 - Docker con Compose, solo para la ejecución contenerizada.
-- Ninguna clave: el proveedor por omisión es simulado.
+- Sin clave todo funciona con el proveedor simulado (`mock`). Para el modelo real: una clave de DeepSeek en `DEEPSEEK_API_KEY`.
 
 ## Instalación
 
@@ -24,8 +26,17 @@ cd PM1
 python -m venv .venv
 source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
-cp .env.example .env               # Windows: Copy-Item .env.example .env (déjalo con LLM_PROVEEDOR=mock)
+cp .env.example .env               # Windows: Copy-Item .env.example .env (con LLM_PROVEEDOR=mock funciona sin clave)
 ```
+
+Para usar DeepSeek, edita `.env` (nunca se sube a Git ni entra a la imagen):
+
+```
+LLM_PROVEEDOR=deepseek
+DEEPSEEK_API_KEY=<tu clave>
+```
+
+`docker compose` toma esas variables del `.env` y las pasa al contenedor `api`; la clave no queda escrita en `compose.yaml` ni en la imagen. Las verificaciones del Gate 3 (`verificar_gate3.py`, `ensayo_demo.py`, `verificar_stack.py`) asumen el proveedor simulado: ejecútalas con `LLM_PROVEEDOR=mock` por delante (en Windows: `$env:LLM_PROVEEDOR="mock"`).
 
 ## Ejecución
 
@@ -66,7 +77,7 @@ Detalle y ejemplos reales generados: [docs/api.md](docs/api.md). Documentación 
 
 | Método y ruta | Qué hace | Errores |
 |---|---|---|
-| `GET /salud` | Estado y proveedor activo (`"proveedor":"mock"`) | 500 |
+| `GET /salud` | Estado y proveedor activo (`"proveedor":"mock"` por omisión, `"deepseek"` si está configurado) | 500 |
 | `POST /consultas` | Cuerpo `{"pregunta": "..."}` (hasta 2.000 caracteres); responde `respuesta`, `fuentes`, `trace_id`, `proveedor` | 422, 503, 500 |
 | `GET /fuentes/{nombre}` | Resumen de un archivo de `corpus/semilla`, por ejemplo `pye_posicion.md` | 404, 422, 500 |
 
@@ -74,11 +85,11 @@ Todo error tiene la forma `{"error": {"codigo": "...", "mensaje": "..."}}`. Con 
 
 ## Decisiones
 
-Resumen (detalle, alternativas y costos en [docs/decisiones.md](docs/decisiones.md)): D-01 recuperar sobre material revisado en vez de ajustar un modelo; D-02 proveedor simulado por omisión y modelo real sin clave falla a la vista; D-03 contrato en cada borde y errores uniformes; D-04 la indexación con aprobación humana no se expone por HTTP; D-05 recuperación léxica por hashing; D-06 la interfaz espera a que la API esté sana. Diseño: [ficha](docs/ficha_diseno_funcional.md) y [diagrama](docs/diagrama_gate3.md).
+Resumen (detalle, alternativas y costos en [docs/decisiones.md](docs/decisiones.md)): D-01 recuperar sobre material revisado en vez de ajustar un modelo; D-02 proveedor simulado por omisión (respaldo sin costo) y modelo real sin clave falla a la vista; D-03 contrato en cada borde y errores uniformes; D-04 la indexación con aprobación humana no se expone por HTTP; D-05 recuperación léxica por hashing; D-06 la interfaz espera a que la API esté sana. Diseño: [ficha](docs/ficha_diseno_funcional.md) y [diagrama](docs/diagrama_gate3.md).
 
 ## Limitaciones
 
-Detalle en [docs/limitaciones.md](docs/limitaciones.md): la búsqueda no reconoce sinónimos (LIM-01); `fuentes` puede listar archivos que el texto no cita (LIM-02); el filtro de inyección es por patrones (LIM-03); no hay comprobación de fundamentación en la salida (LIM-04); el modelo es simulado y el corpus propio (LIM-05); el diagrama no está como imagen (LIM-06). Riesgos: [docs/matriz_riesgos.md](docs/matriz_riesgos.md). Estado del Gate: `docs/gate3.md` (se genera con el verificador).
+Detalle en [docs/limitaciones.md](docs/limitaciones.md): la búsqueda no reconoce sinónimos (LIM-01); `fuentes` puede listar archivos que el texto no cita (LIM-02); el filtro de inyección es por patrones (LIM-03); no hay comprobación de fundamentación en la salida (LIM-04); el modelo real es un servicio externo y el corpus de la demo es propio (LIM-05); el diagrama no está como imagen (LIM-06). Riesgos: [docs/matriz_riesgos.md](docs/matriz_riesgos.md). Estado del Gate: `docs/gate3.md` (se genera con el verificador).
 
 ## Pruebas
 

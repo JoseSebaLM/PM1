@@ -7,7 +7,7 @@ flowchart LR
     A --> V[1. Validación pydantic]
     V --> F[2. Filtro de entrada]
     F --> R[3. Recuperación Chroma por hashing]
-    R --> M[4. Modelo simulado mock]
+    R --> M[4. Modelo DeepSeek o mock]
     M --> A
     R --- C[(corpus/semilla)]
 ```

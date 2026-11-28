@@ -1,19 +1,24 @@
 """Mide recuperación (k y tamaño de fragmento), latencia y costo del flujo RAG.
 
 Uso:  python -m docs.medir_rag
-Las corridas usan el proveedor `mock`, por lo que el costo real es 0: la columna
-`costo_proyectado_usd` aplica las tarifas de Gemini y DeepSeek a los tokens medidos
-y es una PROYECCIÓN, no una factura.
+Usa el proveedor de LLM_PROVEEDOR (.env): con `mock` es una corrida SIMULADA (costo real 0);
+con `deepseek` hace llamadas reales (unas 24, de centésimas de centavo cada una) y mide costo y
+latencia reales. El campo `modo` del resultado lo declara. `costo_proyectado_usd` aplica las
+tarifas de Gemini y DeepSeek a los tokens medidos: es una PROYECCIÓN, no una factura.
 """
 
 import json
 import tempfile
 import time
 
-from src import indexacion
-from src.cliente import ProveedorMock, TARIFAS
-from src.rag import ServicioRAG
-from src.recuperacion import evaluar_recuperacion
+from dotenv import load_dotenv
+
+load_dotenv()  # antes de importar src.cliente: las tarifas y el proveedor leen el entorno
+
+from src import indexacion  # noqa: E402
+from src.cliente import TARIFAS, crear_proveedor  # noqa: E402
+from src.rag import ServicioRAG  # noqa: E402
+from src.recuperacion import evaluar_recuperacion  # noqa: E402
 
 import os
 
@@ -40,20 +45,30 @@ for tamano in (300, 500, 800):
 
 with tempfile.TemporaryDirectory() as tmp:
     almacen, _, _ = indexacion.indexar("corpus", tmp + "/i")
-    servicio = ServicioRAG(almacen, ProveedorMock(), ruta_consumo=tmp + "/consumo.jsonl")
-    tiempos, t_in, t_out = [], 0, 0
+    proveedor = crear_proveedor()
+    servicio = ServicioRAG(almacen, proveedor, ruta_consumo=tmp + "/consumo.jsonl")
+    tiempos, t_in, t_out, costo_real, errores = [], 0, 0, 0.0, 0
     for caso in CASOS:
         inicio = time.perf_counter()
-        servicio.responder(caso["pregunta"])
+        errores += bool(servicio.responder(caso["pregunta"])["error"])
         tiempos.append(time.perf_counter() - inicio)
-    for linea in open(tmp + "/consumo.jsonl", encoding="utf-8"):
+    try:
+        lineas_consumo = open(tmp + "/consumo.jsonl", encoding="utf-8").read().splitlines()
+    except FileNotFoundError:
+        lineas_consumo = []
+    for linea in lineas_consumo:
         registro = json.loads(linea)
         t_in += registro["tokens_entrada"]
         t_out += registro["tokens_salida"]
+        costo_real += registro["costo_usd"]
     n = len(CASOS)
+    real = proveedor.nombre != "mock"
     resultados["flujo"] = {
-        "modo": "SIMULADO (proveedor mock, sin llamadas a API)",
+        "modo": f"REAL (proveedor {proveedor.nombre}, modelo {proveedor.modelo})" if real else "SIMULADO (proveedor mock, sin llamadas a API)",
         "consultas": n,
+        "consultas_con_error": errores,
+        "costo_real_usd_total": round(costo_real, 8),
+        "costo_real_usd_por_consulta": round(costo_real / n, 8),
         "latencia_media_s": round(sum(tiempos) / n, 4),
         "latencia_max_s": round(max(tiempos), 4),
         "tokens_entrada_medios": round(t_in / n),

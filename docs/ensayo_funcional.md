@@ -16,13 +16,19 @@
 8. **Exhaustividad injusta.** Un dato repetido en 9 documentos (por ejemplo, la cantidad de preguntas de la prueba) no puede recuperarse completo con k=2. Ahora se divide por min(k, fuentes pertinentes).
 9. **Tamaño de fragmento y k.** Se probaron fragmentos de 300, 500 y 800 caracteres con k de 1 a 4 sobre el corpus completo y 24 preguntas (12 sobre la semilla, 12 sobre DEMRE). Se eligió 500 y k=2: semilla precisión 0,58 y exhaustividad 1,0; DEMRE precisión 0,67 y exhaustividad 0,83. Detalle en `docs/medicion_rag.json`.
 
+## Corrida con DeepSeek (2026-11-28)
+
+- `LLM_PROVEEDOR=deepseek`, modelo `deepseek-chat`, clave en `.env` (fuera de Git).
+- `python servicio_rag.py` terminó con "Proceso terminado sin errores" y un costo estimado de 0,000168 USD por la consulta de ejemplo.
+- Las pruebas (`python -m pytest`) siguen usando el proveedor simulado: no dependen de red ni de clave.
+
 ## Límites de la medición
 
 - Las preguntas de DEMRE se construyen con una frase-clave del propio documento, guardada fuera de Git en `corpus/demre/frases_clave.json` (`docs/construir_casos_demre.py`); las fuentes pertinentes son todos los documentos que contienen la frase. Es un método reproducible pero simple: mide si se encuentra el texto exacto, no si la respuesta es buena.
 - La precisión de la semilla es baja porque las pruebas DEMRE también hablan de los mismos temas y compiten en la búsqueda; esos fragmentos pueden ser pertinentes aunque no figuren en la lista de fuentes esperadas.
 - La búsqueda es léxica (embeddings por hashing, sin red): falla con sinónimos o variantes ("dura" frente a "duración"). Con un modelo de embeddings real debería mejorar; es la primera mejora a probar cuando haya llave.
-- El modelo simulado extrae frases del contexto y no redacta: sirve para probar el flujo, no para evaluar calidad de respuestas.
-- Las corridas de costo y latencia son SIMULADAS (proveedor `mock`); la proyección de costo usa tarifas referenciales.
+- El modelo simulado extrae frases del contexto y no redacta: sirve para probar el flujo, no para evaluar calidad de respuestas. La calidad redactada solo se observa con DeepSeek, y aún no hay una evaluación sistemática de fundamentación (LIM-04).
+- Las corridas de costo y latencia de `docs/medicion_rag.json` declaran en su campo `modo` con qué proveedor se midieron (`mock` = simulado, `deepseek` = real); la proyección a otros proveedores usa tarifas referenciales.
 
 ## Auditoría externa previa a la entrega (2026-11-27)
 

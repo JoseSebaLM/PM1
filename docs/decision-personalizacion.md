@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | Citar la fuente de cada respuesta | 25 % | 5 | 1 | 1 | Es criterio no compensable del Gate y exigencia pedagógica: el estudiante debe poder ver de dónde sale. Un modelo ajustado no sabe decir en qué archivo aprendió algo. |
 | Actualizar el material (DEMRE publica cada año, tus módulos tienen errores por corregir) | 20 % | 5 | 1 | 2 | En RAG se cambia un archivo y se reindexa (incremental). Ajustar un modelo implica reentrenar. |
-| Costo y datos disponibles hoy | 20 % | 5 | 1 | 3 | Hay pocos documentos y no hay crédito de API. RAG corre local con embeddings locales y modelo simulado; entrenar exige un conjunto de ejemplos pregunta-respuesta que aún no existe y pagar el entrenamiento. |
+| Costo y datos disponibles hoy | 20 % | 5 | 1 | 3 | Hay pocos documentos. RAG corre con embeddings locales (sin costo) y un modelo barato (DeepSeek: una consulta costó 0,000168 USD en la corrida del 2026-11-28; el proveedor simulado queda como respaldo); entrenar exige un conjunto de ejemplos pregunta-respuesta que aún no existe y pagar el entrenamiento. |
 | Evitar inventar contenido matemático | 15 % | 4 | 2 | 2 | Con RAG la respuesta se ancla al texto recuperado y, si no hay contexto, el servicio lo dice. Un modelo ajustado puede memorizar y mezclar fórmulas sin avisar. |
 | Complejidad de implementación y mantención | 10 % | 4 | 1 | 2 | Un solo desarrollador y un plazo corto para el Gate 2. |
 | Estilo y formato pedagógico consistente | 10 % | 3 | 4 | 5 | Aquí PEFT ganaría (tono de tutor, pistas sin resolver). Con RAG se cubre con el prompt de sistema versionado. |
