@@ -1,0 +1,39 @@
+# Dos servicios: api (FastAPI + RAG) e interfaz (página mínima que consume la API).
+# Sin claves: el proveedor es mock. Para otro proveedor, usa variables de entorno del host (nunca en este archivo).
+# Docker Compose: dos servicios.
+services:
+  api:
+    build: .
+    image: pm1-api:gate3
+    environment:
+      LLM_PROVEEDOR: ${LLM_PROVEEDOR:-mock}
+    ports:
+      - "8000:8000"
+    volumes:
+      - indice_datos:/datos
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/salud', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  interfaz:
+    image: pm1-api:gate3
+    command: ["python", "interfaz/servidor.py"]
+    environment:
+      API_URL: http://api:8000
+      PUERTO: "8001"
+    ports:
+      - "8001:8001"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  indice_datos:

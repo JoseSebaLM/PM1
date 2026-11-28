@@ -1,0 +1,782 @@
+[
+  {
+    "fecha": "2026-11-27 17:23:24",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.583,
+    "exhaustividad_media": 1.0,
+    "detalle": [
+      {
+        "pregunta": "¿Cómo se calcula el promedio de un conjunto de datos?",
+        "fuentes_recuperadas": [
+          "semilla/pye_datos.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0031
+      },
+      {
+        "pregunta": "¿Qué es la frecuencia relativa en una tabla?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "semilla/pye_datos.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Cómo encuentro la mediana si la cantidad de datos es par?",
+        "fuentes_recuperadas": [
+          "semilla/pye_posicion.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y el rango intercuartil?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2024.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Cuál es la probabilidad de dos sucesos independientes?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Qué es el suceso complementario?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cómo hallo un cateto con el teorema de Pitágoras?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_pitagoras.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cuál es la fórmula del área de un trapecio?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_areas.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cómo calculo el volumen de un cilindro?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_clavijero_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué le pasa al punto (x, y) al reflejarlo respecto del eje x?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_transformaciones.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cómo cambian las áreas si la razón de semejanza es k?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué dice el teorema de Tales?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      }
+    ],
+    "conjunto": "semilla"
+  },
+  {
+    "fecha": "2026-11-27 17:23:24",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.667,
+    "exhaustividad_media": 0.833,
+    "detalle": [
+      {
+        "pregunta": "¿Cuántas preguntas tiene la prueba PAES M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_clavijero_m1_regular_2025.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 0.5,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Cuánto dura la prueba de competencia matemática 1?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 0.5,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué habilidades evalúa la PAES de M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2025.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Qué contenidos de cuerpos geométricos entran en M1?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y percentiles en el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.002
+      },
+      {
+        "pregunta": "¿Qué es el puntaje P?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2023.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.0,
+        "exhaustividad": 0.0,
+        "segundos": 0.002
+      },
+      {
+        "pregunta": "¿Entre qué valores va el puntaje PAES?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "demre/demre_clavijero_m1_regular_2024.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Cuántas preguntas se usan para calcular el puntaje?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_invierno_2027.md",
+          "demre/demre_clavijero_m1_regular_2024.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0023
+      },
+      {
+        "pregunta": "¿Qué puntos especiales de la función cuadrática pide el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0022
+      },
+      {
+        "pregunta": "¿Cuándo se aplicó la PAES M1 de admisión 2026?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Qué significa el intervalo ]p, q] en la prueba?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2023.md",
+          "demre/demre_prueba_m1_regular_2025.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0022
+      },
+      {
+        "pregunta": "¿Qué dice el temario sobre las reglas aditiva y multiplicativa de probabilidades?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      }
+    ],
+    "conjunto": "demre"
+  },
+  {
+    "fecha": "2026-11-27 22:16:32",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.583,
+    "exhaustividad_media": 1.0,
+    "detalle": [
+      {
+        "pregunta": "¿Cómo se calcula el promedio de un conjunto de datos?",
+        "fuentes_recuperadas": [
+          "semilla/pye_datos.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0037
+      },
+      {
+        "pregunta": "¿Qué es la frecuencia relativa en una tabla?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "semilla/pye_datos.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.002
+      },
+      {
+        "pregunta": "¿Cómo encuentro la mediana si la cantidad de datos es par?",
+        "fuentes_recuperadas": [
+          "semilla/pye_posicion.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y el rango intercuartil?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2024.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Cuál es la probabilidad de dos sucesos independientes?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué es el suceso complementario?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cómo hallo un cateto con el teorema de Pitágoras?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_pitagoras.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cuál es la fórmula del área de un trapecio?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_areas.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Cómo calculo el volumen de un cilindro?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_clavijero_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0015
+      },
+      {
+        "pregunta": "¿Qué le pasa al punto (x, y) al reflejarlo respecto del eje x?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_transformaciones.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Cómo cambian las áreas si la razón de semejanza es k?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Qué dice el teorema de Tales?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0015
+      }
+    ],
+    "conjunto": "semilla"
+  },
+  {
+    "fecha": "2026-11-27 22:16:32",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.667,
+    "exhaustividad_media": 0.833,
+    "detalle": [
+      {
+        "pregunta": "¿Cuántas preguntas tiene la prueba PAES M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_clavijero_m1_regular_2025.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 0.5,
+        "segundos": 0.0017
+      },
+      {
+        "pregunta": "¿Cuánto dura la prueba de competencia matemática 1?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 0.5,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué habilidades evalúa la PAES de M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2025.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0016
+      },
+      {
+        "pregunta": "¿Qué contenidos de cuerpos geométricos entran en M1?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y percentiles en el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Qué es el puntaje P?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2023.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.0,
+        "exhaustividad": 0.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Entre qué valores va el puntaje PAES?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "demre/demre_clavijero_m1_regular_2026.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0015
+      },
+      {
+        "pregunta": "¿Cuántas preguntas se usan para calcular el puntaje?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_invierno_2027.md",
+          "demre/demre_clavijero_m1_regular_2024.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Qué puntos especiales de la función cuadrática pide el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Cuándo se aplicó la PAES M1 de admisión 2026?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0014
+      },
+      {
+        "pregunta": "¿Qué significa el intervalo ]p, q] en la prueba?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2023.md",
+          "demre/demre_prueba_m1_regular_2025.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0015
+      },
+      {
+        "pregunta": "¿Qué dice el temario sobre las reglas aditiva y multiplicativa de probabilidades?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.002
+      }
+    ],
+    "conjunto": "demre"
+  },
+  {
+    "fecha": "2026-11-27 22:17:34",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.583,
+    "exhaustividad_media": 1.0,
+    "detalle": [
+      {
+        "pregunta": "¿Cómo se calcula el promedio de un conjunto de datos?",
+        "fuentes_recuperadas": [
+          "semilla/pye_datos.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0029
+      },
+      {
+        "pregunta": "¿Qué es la frecuencia relativa en una tabla?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "semilla/pye_datos.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Cómo encuentro la mediana si la cantidad de datos es par?",
+        "fuentes_recuperadas": [
+          "semilla/pye_posicion.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0052
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y el rango intercuartil?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2024.md",
+          "semilla/pye_posicion.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0029
+      },
+      {
+        "pregunta": "¿Cuál es la probabilidad de dos sucesos independientes?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0025
+      },
+      {
+        "pregunta": "¿Qué es el suceso complementario?",
+        "fuentes_recuperadas": [
+          "semilla/pye_azar.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Cómo hallo un cateto con el teorema de Pitágoras?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_pitagoras.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0025
+      },
+      {
+        "pregunta": "¿Cuál es la fórmula del área de un trapecio?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_areas.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0022
+      },
+      {
+        "pregunta": "¿Cómo calculo el volumen de un cilindro?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_clavijero_m1_invierno_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0023
+      },
+      {
+        "pregunta": "¿Qué le pasa al punto (x, y) al reflejarlo respecto del eje x?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_transformaciones.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0018
+      },
+      {
+        "pregunta": "¿Cómo cambian las áreas si la razón de semejanza es k?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0028
+      },
+      {
+        "pregunta": "¿Qué dice el teorema de Tales?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_semejanza.md",
+          "semilla/geometria_semejanza.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0032
+      }
+    ],
+    "conjunto": "semilla"
+  },
+  {
+    "fecha": "2026-11-27 22:17:35",
+    "k": 2,
+    "casos": 12,
+    "precision_media": 0.667,
+    "exhaustividad_media": 0.833,
+    "detalle": [
+      {
+        "pregunta": "¿Cuántas preguntas tiene la prueba PAES M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_clavijero_m1_regular_2025.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 0.5,
+        "segundos": 0.002
+      },
+      {
+        "pregunta": "¿Cuánto dura la prueba de competencia matemática 1?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 0.5,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Qué habilidades evalúa la PAES de M1?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2025.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.002
+      },
+      {
+        "pregunta": "¿Qué contenidos de cuerpos geométricos entran en M1?",
+        "fuentes_recuperadas": [
+          "semilla/geometria_cuerpos.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0029
+      },
+      {
+        "pregunta": "¿Qué son los cuartiles y percentiles en el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0027
+      },
+      {
+        "pregunta": "¿Qué es el puntaje P?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2023.md",
+          "demre/demre_prueba_m1_regular_2024.md"
+        ],
+        "precision": 0.0,
+        "exhaustividad": 0.0,
+        "segundos": 0.0025
+      },
+      {
+        "pregunta": "¿Entre qué valores va el puntaje PAES?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_regular_2023.md",
+          "demre/demre_clavijero_m1_regular_2026.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0024
+      },
+      {
+        "pregunta": "¿Cuántas preguntas se usan para calcular el puntaje?",
+        "fuentes_recuperadas": [
+          "demre/demre_clavijero_m1_invierno_2027.md",
+          "demre/demre_clavijero_m1_regular_2026.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0021
+      },
+      {
+        "pregunta": "¿Qué puntos especiales de la función cuadrática pide el temario?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0022
+      },
+      {
+        "pregunta": "¿Cuándo se aplicó la PAES M1 de admisión 2026?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2026.md",
+          "demre/demre_temario_m1_admision_2027.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0022
+      },
+      {
+        "pregunta": "¿Qué significa el intervalo ]p, q] en la prueba?",
+        "fuentes_recuperadas": [
+          "demre/demre_prueba_m1_regular_2024.md",
+          "demre/demre_prueba_m1_regular_2025.md"
+        ],
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "segundos": 0.0037
+      },
+      {
+        "pregunta": "¿Qué dice el temario sobre las reglas aditiva y multiplicativa de probabilidades?",
+        "fuentes_recuperadas": [
+          "demre/demre_temario_m1_admision_2027.md",
+          "demre/demre_prueba_m1_regular_2023.md"
+        ],
+        "precision": 0.5,
+        "exhaustividad": 1.0,
+        "segundos": 0.0032
+      }
+    ],
+    "conjunto": "demre"
+  }
+]

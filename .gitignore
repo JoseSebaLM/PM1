@@ -33,3 +33,11 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Índices y logs generados (Gate 2)
+indice_gate2/
+indice_docker/
+logs/
+
+# Material DEMRE: derechos reservados, el repo es público; NO subir
+corpus/demre/

@@ -1,0 +1,208 @@
+{
+  "recuperacion": [
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 300,
+      "k": 1,
+      "fragmentos": 817,
+      "precision": 0.917,
+      "exhaustividad": 0.917
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 300,
+      "k": 1,
+      "fragmentos": 817,
+      "precision": 0.667,
+      "exhaustividad": 0.667
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 300,
+      "k": 2,
+      "fragmentos": 817,
+      "precision": 0.583,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 300,
+      "k": 2,
+      "fragmentos": 817,
+      "precision": 0.583,
+      "exhaustividad": 0.75
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 300,
+      "k": 3,
+      "fragmentos": 817,
+      "precision": 0.389,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 300,
+      "k": 3,
+      "fragmentos": 817,
+      "precision": 0.556,
+      "exhaustividad": 0.778
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 300,
+      "k": 4,
+      "fragmentos": 817,
+      "precision": 0.292,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 300,
+      "k": 4,
+      "fragmentos": 817,
+      "precision": 0.562,
+      "exhaustividad": 0.75
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 500,
+      "k": 1,
+      "fragmentos": 515,
+      "precision": 0.833,
+      "exhaustividad": 0.833
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 500,
+      "k": 1,
+      "fragmentos": 515,
+      "precision": 0.667,
+      "exhaustividad": 0.667
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 500,
+      "k": 2,
+      "fragmentos": 515,
+      "precision": 0.583,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 500,
+      "k": 2,
+      "fragmentos": 515,
+      "precision": 0.667,
+      "exhaustividad": 0.833
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 500,
+      "k": 3,
+      "fragmentos": 515,
+      "precision": 0.417,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 500,
+      "k": 3,
+      "fragmentos": 515,
+      "precision": 0.667,
+      "exhaustividad": 0.861
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 500,
+      "k": 4,
+      "fragmentos": 515,
+      "precision": 0.312,
+      "exhaustividad": 1.0
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 500,
+      "k": 4,
+      "fragmentos": 515,
+      "precision": 0.604,
+      "exhaustividad": 0.854
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 800,
+      "k": 1,
+      "fragmentos": 341,
+      "precision": 0.583,
+      "exhaustividad": 0.583
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 800,
+      "k": 1,
+      "fragmentos": 341,
+      "precision": 0.75,
+      "exhaustividad": 0.75
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 800,
+      "k": 2,
+      "fragmentos": 341,
+      "precision": 0.417,
+      "exhaustividad": 0.833
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 800,
+      "k": 2,
+      "fragmentos": 341,
+      "precision": 0.625,
+      "exhaustividad": 0.833
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 800,
+      "k": 3,
+      "fragmentos": 341,
+      "precision": 0.306,
+      "exhaustividad": 0.917
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 800,
+      "k": 3,
+      "fragmentos": 341,
+      "precision": 0.611,
+      "exhaustividad": 0.847
+    },
+    {
+      "conjunto": "semilla",
+      "tamano_fragmento": 800,
+      "k": 4,
+      "fragmentos": 341,
+      "precision": 0.229,
+      "exhaustividad": 0.917
+    },
+    {
+      "conjunto": "demre",
+      "tamano_fragmento": 800,
+      "k": 4,
+      "fragmentos": 341,
+      "precision": 0.583,
+      "exhaustividad": 0.875
+    }
+  ],
+  "flujo": {
+    "modo": "SIMULADO (proveedor mock, sin llamadas a API)",
+    "consultas": 24,
+    "latencia_media_s": 0.0028,
+    "latencia_max_s": 0.0054,
+    "tokens_entrada_medios": 334,
+    "tokens_salida_medios": 74,
+    "costo_proyectado_usd_por_consulta": {
+      "gemini": 0.00028575,
+      "deepseek": 0.0001248
+    }
+  }
+}

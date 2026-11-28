@@ -1,0 +1,18 @@
+# Docker no lee .gitignore: todo lo que no debe entrar a la imagen se declara aquí.
+.git
+.gitignore
+.venv
+venv
+.env
+.env.*
+!.env.example
+corpus/demre/
+indice_gate2/
+indice_docker/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+docs/
+README.md

@@ -1,0 +1,3 @@
+# Dependencias para desarrollar y probar (no van en la imagen de producción)
+-r requirements.txt
+pytest==9.2.0

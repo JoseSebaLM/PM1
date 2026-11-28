@@ -1,0 +1,74 @@
+[
+  {
+    "pregunta": "¿Cómo se calcula el promedio de un conjunto de datos?",
+    "fuentes_pertinentes": [
+      "semilla/pye_datos.md"
+    ]
+  },
+  {
+    "pregunta": "¿Qué es la frecuencia relativa en una tabla?",
+    "fuentes_pertinentes": [
+      "semilla/pye_datos.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cómo encuentro la mediana si la cantidad de datos es par?",
+    "fuentes_pertinentes": [
+      "semilla/pye_posicion.md"
+    ]
+  },
+  {
+    "pregunta": "¿Qué son los cuartiles y el rango intercuartil?",
+    "fuentes_pertinentes": [
+      "semilla/pye_posicion.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cuál es la probabilidad de dos sucesos independientes?",
+    "fuentes_pertinentes": [
+      "semilla/pye_azar.md"
+    ]
+  },
+  {
+    "pregunta": "¿Qué es el suceso complementario?",
+    "fuentes_pertinentes": [
+      "semilla/pye_azar.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cómo hallo un cateto con el teorema de Pitágoras?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_pitagoras.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cuál es la fórmula del área de un trapecio?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_areas.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cómo calculo el volumen de un cilindro?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_cuerpos.md"
+    ]
+  },
+  {
+    "pregunta": "¿Qué le pasa al punto (x, y) al reflejarlo respecto del eje x?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_transformaciones.md"
+    ]
+  },
+  {
+    "pregunta": "¿Cómo cambian las áreas si la razón de semejanza es k?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_semejanza.md"
+    ]
+  },
+  {
+    "pregunta": "¿Qué dice el teorema de Tales?",
+    "fuentes_pertinentes": [
+      "semilla/geometria_semejanza.md"
+    ]
+  }
+]
