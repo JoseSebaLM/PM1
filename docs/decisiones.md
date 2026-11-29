@@ -47,6 +47,6 @@ Cada decisión tiene su alternativa y su costo. Se citan por identificador en `d
 
 ## D-08. Embeddings: hashing por omisión, modelo semántico local opcional
 
-- Decisión: por omisión `EmbeddingsLocales` (hashing, sin descargas). Con `EMBEDDINGS=fastembed` se usa `intfloat/multilingual-e5-small` (384 dimensiones, unos 120 MB, local, sin costo por consulta). Cada modelo usa su propia colección de Chroma, porque los vectores de modelos distintos no se pueden comparar.
+- Decisión: por omisión `EmbeddingsLocales` (hashing, sin descargas). Con `EMBEDDINGS=fastembed` se usa `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensiones, unos 220 MB, local, sin costo por consulta). Cada modelo usa su propia colección de Chroma, porque los vectores de modelos distintos no se pueden comparar.
 - Alternativa: `GoogleGenerativeAIEmbeddings` del curso, que exige clave y crédito.
 - Costo: el modelo semántico exige `pip install -r requirements-embeddings.txt` y reindexar; mejoran los sinónimos, pero su efecto debe medirse con `python -m docs.medir_rag` en el equipo que lo tenga instalado.

@@ -64,22 +64,22 @@ class EmbeddingsLocales(Embeddings):
 class EmbeddingsFastEmbed(Embeddings):
     """Embeddings semánticos reales y locales (sin API ni costo por consulta) con fastembed (ONNX).
 
-    Modelo por omisión: intfloat/multilingual-e5-small (multilingüe, 384 dimensiones, unos 120 MB que se
+    Modelo por omisión: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (multilingüe, 384 dimensiones, unos 220 MB que se
     descargan una vez). Reconoce sinónimos y variantes ("dura" frente a "duración"), cosa que el hashing no.
-    Requiere `pip install -r requirements-embeddings.txt`. E5 pide prefijos distintos para preguntas y textos.
+    Requiere `pip install -r requirements-embeddings.txt`.
     """
 
-    def __init__(self, modelo="intfloat/multilingual-e5-small"):
+    def __init__(self, modelo="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"):
         from fastembed import TextEmbedding  # import tardío: es una dependencia opcional
 
         self.nombre = modelo
         self._modelo = TextEmbedding(model_name=modelo)
 
     def embed_documents(self, textos):
-        return [list(map(float, v)) for v in self._modelo.passage_embed(list(textos))]
+        return [list(map(float, v)) for v in self._modelo.embed(list(textos))]
 
     def embed_query(self, texto):
-        return [float(x) for x in next(iter(self._modelo.query_embed(texto)))]
+        return [float(x) for x in next(iter(self._modelo.embed([texto])))]
 
 
 def crear_embeddings(tipo=None):

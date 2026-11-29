@@ -173,7 +173,7 @@ def test_cada_modelo_de_embeddings_usa_su_propia_coleccion(tmp_path):
     from src import indexacion
 
     class Otro(indexacion.Embeddings):
-        nombre = "intfloat/multilingual-e5-small"
+        nombre = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
         def embed_documents(self, textos):
             return [[1.0, 0.0] for _ in textos]

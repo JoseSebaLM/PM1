@@ -14,30 +14,35 @@ from src.consumir_gemini import MODELO, armar_peticion, enviar_peticion, extraer
 INTENTOS = 5  # el curso pide al menos 3
 PAUSA = 2  # segundos entre llamadas, para no provocar el error 429
 
-registro = {"fecha": str(date.today()), "modelo": MODELO}
+def main():
+    registro = {"fecha": str(date.today()), "modelo": MODELO}
 
-for prompt in BANCO_DE_PROMPTS:
-    exitos = 0
-    fallos = []
+    for prompt in BANCO_DE_PROMPTS:
+        exitos = 0
+        fallos = []
 
-    # Repetir la misma consulta y contar las respuestas con JSON válido y las claves esperadas
-    for intento in range(INTENTOS):
-        try:
-            url, encabezados, cuerpo = armar_peticion(
-                prompt["ejemplo_usuario"], prompt["system_instruction"], prompt.get("response_schema")
-            )
-            texto = extraer_texto(enviar_peticion(url, encabezados, cuerpo))
-            parsear_respuesta_json(texto, prompt["claves_esperadas"])
-            exitos += 1
-        except (ValueError, RuntimeError) as error:
-            fallos.append(str(error)[:120])
-            print(f"  intento {intento + 1} falló: {error}")
-        time.sleep(PAUSA)
+        # Repetir la misma consulta y contar las respuestas con JSON válido y las claves esperadas
+        for intento in range(INTENTOS):
+            try:
+                url, encabezados, cuerpo = armar_peticion(
+                    prompt["ejemplo_usuario"], prompt["system_instruction"], prompt.get("response_schema")
+                )
+                texto = extraer_texto(enviar_peticion(url, encabezados, cuerpo))
+                parsear_respuesta_json(texto, prompt["claves_esperadas"])
+                exitos += 1
+            except (ValueError, RuntimeError) as error:
+                fallos.append(str(error)[:120])
+                print(f"  intento {intento + 1} falló: {error}")
+            time.sleep(PAUSA)
 
-    print(f"{prompt['nombre']}: {exitos}/{INTENTOS} respuestas válidas")
-    registro[prompt["nombre"]] = {"exitos": exitos, "intentos": INTENTOS, "fallos": fallos}
+        print(f"{prompt['nombre']}: {exitos}/{INTENTOS} respuestas válidas")
+        registro[prompt["nombre"]] = {"exitos": exitos, "intentos": INTENTOS, "fallos": fallos}
 
-# Guardar el registro junto a este archivo
-ruta = Path(__file__).parent / "registro_resultados.json"
-ruta.write_text(json.dumps(registro, indent=2, ensure_ascii=False), encoding="utf-8")
-print("Registro guardado en", ruta)
+    # Guardar el registro junto a este archivo
+    ruta = Path(__file__).parent / "registro_resultados.json"
+    ruta.write_text(json.dumps(registro, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("Registro guardado en", ruta)
+
+
+if __name__ == "__main__":  # no se ejecuta al importarlo (pytest lo recoge por su nombre y llamaría a la API)
+    main()
