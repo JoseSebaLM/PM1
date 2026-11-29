@@ -55,6 +55,7 @@ Cada decisión tiene su alternativa y su costo. Se citan por identificador en `d
 | Hashing léxico (por omisión) | 0,58 / 1,00 | 0,67 / 0,83 |
 | MiniLM multilingüe (fastembed) | 0,375 / 0,50 | 0,50 / 0,58 |
 
+- Aclaración de la línea base: las cifras de la tabla son del índice completo (515 fragmentos, con DEMRE compitiendo en la búsqueda). Con un índice de solo la semilla (17 fragmentos, lo que ve quien clona el repositorio) el hashing da 0,79 / 1,00 y MiniLM 0,71 / 0,75: también peor. Las dos cifras son correctas; miden índices distintos.
 - Lectura: el modelo semántico rinde peor en este corpus, en ambos conjuntos. Las preguntas y los resúmenes comparten vocabulario exacto (nombres de contenidos, cifras, siglas como "PAES M1"), que es lo que el hashing aprovecha; además este modelo trunca a unos 128 tokens y parafrasea en vez de buscar términos. Por eso se mantiene el hashing por omisión y fastembed queda como opción documentada, no recomendada hasta medir un modelo mejor.
 - Alternativas: `GoogleGenerativeAIEmbeddings` del curso (exige clave y crédito, no medida); `paraphrase-multilingual-mpnet-base-v2` (768 dimensiones, 1 GB, 512 tokens, no medida); búsqueda híbrida (léxica más semántica), probable mejor camino para el MVP.
 - Costo: reindexar al cambiar de modelo y descargar el modelo la primera vez.
