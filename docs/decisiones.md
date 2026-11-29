@@ -47,6 +47,14 @@ Cada decisión tiene su alternativa y su costo. Se citan por identificador en `d
 
 ## D-08. Embeddings: hashing por omisión, modelo semántico local opcional
 
-- Decisión: por omisión `EmbeddingsLocales` (hashing, sin descargas). Con `EMBEDDINGS=fastembed` se usa `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensiones, unos 220 MB, local, sin costo por consulta). Cada modelo usa su propia colección de Chroma, porque los vectores de modelos distintos no se pueden comparar.
-- Alternativa: `GoogleGenerativeAIEmbeddings` del curso, que exige clave y crédito.
-- Costo: el modelo semántico exige `pip install -r requirements-embeddings.txt` y reindexar; mejoran los sinónimos, pero su efecto debe medirse con `python -m docs.medir_rag` en el equipo que lo tenga instalado.
+- Decisión: por omisión `EmbeddingsLocales` (hashing, sin descargas). Con `EMBEDDINGS=fastembed` se usa `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensiones, unos 240 MB, local, sin costo por consulta). Cada modelo usa su propia colección de Chroma, porque los vectores de modelos distintos no se pueden comparar.
+- Medición (2026-11-29, k=2, mismas preguntas, índice de 515 fragmentos con semilla y DEMRE, `python servicio_rag.py --evaluar`):
+
+| Embeddings | Semilla: precisión / exhaustividad | DEMRE: precisión / exhaustividad |
+|---|---|---|
+| Hashing léxico (por omisión) | 0,58 / 1,00 | 0,67 / 0,83 |
+| MiniLM multilingüe (fastembed) | 0,375 / 0,50 | 0,50 / 0,58 |
+
+- Lectura: el modelo semántico rinde peor en este corpus, en ambos conjuntos. Las preguntas y los resúmenes comparten vocabulario exacto (nombres de contenidos, cifras, siglas como "PAES M1"), que es lo que el hashing aprovecha; además este modelo trunca a unos 128 tokens y parafrasea en vez de buscar términos. Por eso se mantiene el hashing por omisión y fastembed queda como opción documentada, no recomendada hasta medir un modelo mejor.
+- Alternativas: `GoogleGenerativeAIEmbeddings` del curso (exige clave y crédito, no medida); `paraphrase-multilingual-mpnet-base-v2` (768 dimensiones, 1 GB, 512 tokens, no medida); búsqueda híbrida (léxica más semántica), probable mejor camino para el MVP.
+- Costo: reindexar al cambiar de modelo y descargar el modelo la primera vez.
