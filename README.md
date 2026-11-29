@@ -8,7 +8,7 @@ Un servicio HTTP que responde dudas de matemática M1 de la PAES **citando el ar
 
 **Modelo.** El uso real y la demo corren con **DeepSeek** (`LLM_PROVEEDOR=deepseek`, modelo `deepseek-chat`, clave en `.env`). El proveedor simulado `mock` sigue disponible como respaldo sin costo ni red: es el valor por omisión, el que usan las pruebas automáticas y el que levanta Docker si no se indica otro; extrae frases del material y no redacta. La medición de costo y latencia (`docs/medicion_rag.json`) declara en su campo `modo` con qué proveedor se hizo. Con DeepSeek, el proveedor recibe la pregunta (con los datos personales ya redactados) y los fragmentos recuperados; nada más.
 
-**Corpus.** El del repositorio y la imagen es `corpus/semilla` (8 resúmenes propios). El material del DEMRE (`corpus/demre`) solo se usa en local para evaluar y no va en el repositorio ni en la imagen.
+**Corpus.** El del repositorio y la imagen es `corpus/semilla` (8 resúmenes propios). El material del DEMRE (`corpus/demre`) solo se usa en local para evaluar y no va en el repositorio ni en la imagen. Decisiones de fragmentación y de embeddings: D-07 y D-08 en `docs/decisiones.md`; `EMBEDDINGS=fastembed` activa embeddings semánticos locales (opcional, `requirements-embeddings.txt`).
 
 Contenido anterior (Gate 1 con Gemini y Gate 2 por línea de comandos): [docs/README_gate1_gate2.md](docs/README_gate1_gate2.md).
 

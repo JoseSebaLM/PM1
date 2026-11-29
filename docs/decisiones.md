@@ -37,3 +37,16 @@ Cada decisión tiene su alternativa y su costo. Se citan por identificador en `d
 - Decisión: en `compose.yaml` el servicio `interfaz` usa `depends_on` con `condition: service_healthy`, y el healthcheck de la API consulta `/salud`.
 - Alternativa: arrancar ambos a la vez.
 - Costo: el arranque completo tarda lo que tarda la API en indexar la semilla la primera vez.
+
+## D-07. Chunking: recursivo, 500 caracteres, solape de 60, metadato `fuente`
+
+- Decisión: `RecursiveCharacterTextSplitter` (corta por párrafo, luego línea, luego espacio) con fragmentos de 500 caracteres y solape de 60 (`src/indexacion.py`, `fragmentar`). Se descartan los fragmentos con menos de 5 palabras útiles. Cada fragmento lleva `fuente` y un id estable (sha1 de fuente y texto) para indexar de forma incremental.
+- Evidencia: el tamaño se comparó (300, 500 y 800, k de 1 a 4) en `docs/medicion_rag.json`; la estrategia y el solape se comparan en `docs/medicion_chunking.json` (`python -m docs.medir_chunking`). El tamaño fijo corta 7 de 16 fragmentos de la semilla a mitad de idea; el recursivo, ninguno. Entre solape 0, 60 y 120 la diferencia es pequeña en este corpus (documentos de menos de 1.000 caracteres), así que 60 se mantiene por ser cercano al 12 % del tamaño y no por una ventaja medida.
+- Alternativa: tamaño fijo, o fragmentar por ejercicio completo (con alternativas) en el material de pruebas.
+- Costo: metadatos mínimos (sin año ni tipo de documento) y los ejercicios largos pueden partirse; son mejoras para el MVP.
+
+## D-08. Embeddings: hashing por omisión, modelo semántico local opcional
+
+- Decisión: por omisión `EmbeddingsLocales` (hashing, sin descargas). Con `EMBEDDINGS=fastembed` se usa `intfloat/multilingual-e5-small` (384 dimensiones, unos 120 MB, local, sin costo por consulta). Cada modelo usa su propia colección de Chroma, porque los vectores de modelos distintos no se pueden comparar.
+- Alternativa: `GoogleGenerativeAIEmbeddings` del curso, que exige clave y crédito.
+- Costo: el modelo semántico exige `pip install -r requirements-embeddings.txt` y reindexar; mejoran los sinónimos, pero su efecto debe medirse con `python -m docs.medir_rag` en el equipo que lo tenga instalado.

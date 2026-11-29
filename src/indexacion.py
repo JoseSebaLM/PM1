@@ -7,6 +7,7 @@ texto), así que reindexar la misma carpeta no duplica nada y agregar material n
 
 import hashlib
 import math
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -60,6 +61,37 @@ class EmbeddingsLocales(Embeddings):
         return self._vector(texto)
 
 
+class EmbeddingsFastEmbed(Embeddings):
+    """Embeddings semánticos reales y locales (sin API ni costo por consulta) con fastembed (ONNX).
+
+    Modelo por omisión: intfloat/multilingual-e5-small (multilingüe, 384 dimensiones, unos 120 MB que se
+    descargan una vez). Reconoce sinónimos y variantes ("dura" frente a "duración"), cosa que el hashing no.
+    Requiere `pip install -r requirements-embeddings.txt`. E5 pide prefijos distintos para preguntas y textos.
+    """
+
+    def __init__(self, modelo="intfloat/multilingual-e5-small"):
+        from fastembed import TextEmbedding  # import tardío: es una dependencia opcional
+
+        self.nombre = modelo
+        self._modelo = TextEmbedding(model_name=modelo)
+
+    def embed_documents(self, textos):
+        return [list(map(float, v)) for v in self._modelo.passage_embed(list(textos))]
+
+    def embed_query(self, texto):
+        return [float(x) for x in next(iter(self._modelo.query_embed(texto)))]
+
+
+def crear_embeddings(tipo=None):
+    """Elige los embeddings con EMBEDDINGS=local (hashing, por omisión) | fastembed."""
+    tipo = (tipo or os.environ.get("EMBEDDINGS", "local")).lower()
+    if tipo == "local":
+        return EmbeddingsLocales()
+    if tipo == "fastembed":
+        return EmbeddingsFastEmbed()
+    raise ValueError(f"EMBEDDINGS desconocido: {tipo!r}. Usa 'local' o 'fastembed'.")
+
+
 def leer_archivo(ruta):
     """Lee un archivo del corpus como texto (los PDF requieren `pypdf`)."""
     if ruta.suffix == ".pdf":
@@ -100,10 +132,13 @@ def fragmentar(documentos, tamano=500, solape=60):
 
 def abrir_indice(directorio=CARPETA_INDICE, embeddings=None):
     """Abre (o crea) el vector store persistido en `directorio`."""
+    embeddings = embeddings or crear_embeddings()
+    # Los vectores de dos modelos no son comparables (Bloque 25): cada modelo usa su propia colección.
+    coleccion = COLECCION if isinstance(embeddings, EmbeddingsLocales) else f"{COLECCION}_{getattr(embeddings, 'nombre', 'otro')}".replace("/", "_").replace("-", "_")[:60]
     ajustes = chromadb.config.Settings(anonymized_telemetry=False, is_persistent=True, persist_directory=str(directorio))
     return Chroma(
-        collection_name=COLECCION,
-        embedding_function=embeddings or EmbeddingsLocales(),
+        collection_name=coleccion,
+        embedding_function=embeddings,
         persist_directory=str(directorio),
         client_settings=ajustes,
         collection_metadata={"hnsw:space": "cosine"},  # con L2 los vectores vacíos ganaban a las coincidencias parciales

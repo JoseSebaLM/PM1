@@ -1,0 +1,34 @@
+[
+  {
+    "estrategia": "fijo_500_solape_0",
+    "conjunto": "semilla",
+    "fragmentos": 16,
+    "cortados_a_mitad_de_idea": 7,
+    "precision_k2": 0.75,
+    "exhaustividad_k2": 1.0
+  },
+  {
+    "estrategia": "recursivo_500_solape_0",
+    "conjunto": "semilla",
+    "fragmentos": 17,
+    "cortados_a_mitad_de_idea": 0,
+    "precision_k2": 0.792,
+    "exhaustividad_k2": 1.0
+  },
+  {
+    "estrategia": "recursivo_500_solape_60",
+    "conjunto": "semilla",
+    "fragmentos": 17,
+    "cortados_a_mitad_de_idea": 0,
+    "precision_k2": 0.792,
+    "exhaustividad_k2": 1.0
+  },
+  {
+    "estrategia": "recursivo_500_solape_120",
+    "conjunto": "semilla",
+    "fragmentos": 17,
+    "cortados_a_mitad_de_idea": 0,
+    "precision_k2": 0.833,
+    "exhaustividad_k2": 1.0
+  }
+]
