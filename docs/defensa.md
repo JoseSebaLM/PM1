@@ -40,7 +40,7 @@ Para ambos, la defensa de fondo es una persona que revisa lo que se indexa, y co
 
 ## 5. Cierre (1 min)
 
-Lo que entrego funciona de punta a punta, tiene 94 pruebas automáticas y dice con claridad lo que no hace. Con una semana más haría dos cosas: la comprobación de fundamentación en la salida y la búsqueda por sinónimos. Lo que no cambiaría es que el servicio falle a la vista en vez de responder con algo inventado. Todas las decisiones, con sus alternativas y su costo, están en el documento de decisiones. Quedo abierto a preguntas.
+Lo que entrego funciona de punta a punta, tiene 96 pruebas automáticas y dice con claridad lo que no hace. Con una semana más haría dos cosas: la comprobación de fundamentación en la salida y la búsqueda por sinónimos. Lo que no cambiaría es que el servicio falle a la vista en vez de responder con algo inventado. Todas las decisiones, con sus alternativas y su costo, están en el documento de decisiones. Quedo abierto a preguntas.
 
 ## Diapositivas
 
