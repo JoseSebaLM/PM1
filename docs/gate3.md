@@ -1,6 +1,6 @@
 # Informe del Gate 3 (generado)
 
-- Fecha: 2026-12-06 23:00
+- Fecha: 2026-12-12 19:32
 - Modo: con Docker
 - Huella de la evidencia: `672ea102d192`
 - Puntaje: 96.4 de 100 (umbral 60)
