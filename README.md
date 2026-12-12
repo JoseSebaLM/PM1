@@ -36,7 +36,7 @@ LLM_PROVEEDOR=deepseek
 DEEPSEEK_API_KEY=<tu clave>
 ```
 
-`docker compose` toma esas variables del `.env` y las pasa al contenedor `api`; la clave no queda escrita en `compose.yaml` ni en la imagen. Las verificaciones del Gate 3 (`verificar_gate3.py`, `ensayo_demo.py`, `verificar_stack.py`) asumen el proveedor simulado: ejecútalas con `LLM_PROVEEDOR=mock` por delante (en Windows: `$env:LLM_PROVEEDOR="mock"`).
+`docker compose` toma esas variables del `.env` y las pasa al contenedor `api`; la clave no queda escrita en `compose.yaml` ni en la imagen. Las verificaciones del Gate 3 (`verificar_gate3.py`, `ensayo_demo.py`, `verificar_stack.py`) aceptan el proveedor configurado en `LLM_PROVEEDOR` (`mock` por omisión; `deepseek` si lo defines, con costo y red). `ensayo_demo.py` y las pruebas automáticas siguen usando el simulado a propósito, para ser deterministas y gratuitas.
 
 ## Ejecución
 

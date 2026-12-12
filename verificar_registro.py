@@ -29,7 +29,7 @@ def main():
     r = [("REG-1 existe el registro con zona automática", "<!-- AUTOMATICO -->" in t),
          ("REG-2 tres secciones manuales", all(s in t for s in ("Observaciones", "Qué cambió", "Pendientes"))),
          ("REG-3 todos los escenarios cumplidos", bool(re.search(r"(\d+) de \1 escenarios cumplidos", t))),
-         ("REG-4 declara el modelo simulado", "SIMULADO" in t and "simulado" in resp.lower()),
+         ("REG-4 declara explícitamente el modelo usado (simulado o real) y respaldos.md explica el simulado", bool(re.search(r"Modelo: (SIMULADO \(mock\)|REAL \(deepseek\))", t)) and "simulado" in resp.lower()),
          ("REG-5 existe docs/respaldos.md", bool(resp)),
          ("REG-6 el código registrado es el actual (después solo cambian registro e informe)", bool(commit) and solo_evidencia(commit.group(1)))]
     for n, ok in r:
