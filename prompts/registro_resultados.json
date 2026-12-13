@@ -1,37 +1,19 @@
 {
-  "fecha": "2026-11-27",
+  "fecha": "2026-10-26",
   "modelo": "gemini-3.5-flash-lite",
   "clasificar_eje": {
-    "exitos": 0,
+    "exitos": 5,
     "intentos": 5,
-    "fallos": [
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto."
-    ]
+    "fallos": []
   },
   "generar_pista": {
-    "exitos": 0,
+    "exitos": 5,
     "intentos": 5,
-    "fallos": [
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto."
-    ]
+    "fallos": []
   },
   "extraer_datos_problema": {
-    "exitos": 0,
+    "exitos": 5,
     "intentos": 5,
-    "fallos": [
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto.",
-      "Falta GEMINI_API_KEY: revisa tu archivo .env en la raíz del proyecto."
-    ]
+    "fallos": []
   }
 }
