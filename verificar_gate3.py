@@ -8,11 +8,14 @@ Codigos de salida: 0 APRUEBA, 1 NO APRUEBA, 2 PROVISIONAL.
 """
 
 import hashlib
+import os
 import re
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 import rubrica_gate3 as rubrica
 
@@ -57,6 +60,12 @@ def estado_nc(nc, resultados, fallan_nc):
 
 def nota(puntaje):
     return 1.0 + 3.0 * puntaje / 60 if puntaje < rubrica.UMBRAL else 4.0 + 3.0 * (puntaje - 60) / 40
+
+
+def proveedor_configurado():
+    """El proveedor con que corre el stack: el del entorno o, si no, el de .env (igual que Compose); mock por omision."""
+    load_dotenv(RAIZ / ".env")
+    return os.getenv("LLM_PROVEEDOR", "mock") or "mock"
 
 
 def main(argumentos):
@@ -112,8 +121,10 @@ def main(argumentos):
 
 
 def escribir(resultados, puntos, puntaje, fallan_nc, resultado, con_docker, sin_docker):
+    proveedor = proveedor_configurado()
+    modelo = "SIMULADO (mock)" if proveedor == "mock" else f"REAL ({proveedor})"
     huella = hashlib.sha256(repr(sorted(resultados.items())).encode()).hexdigest()[:12]
-    L = ["# Informe del Gate 3 (generado)", "", f"- Fecha: {time.strftime('%Y-%m-%d %H:%M')}", f"- Modo: {'con Docker' if con_docker else 'sin Docker (fuentes con Docker omitidas: ' + ', '.join(sin_docker) + ')'}",
+    L = ["# Informe del Gate 3 (generado)", "", f"- Fecha: {time.strftime('%Y-%m-%d %H:%M')}", f"- Modo: {'con Docker' if con_docker else 'sin Docker (fuentes con Docker omitidas: ' + ', '.join(sin_docker) + ')'}", f"- Modelo en el stack: {modelo if con_docker else 'no se levanto el stack'}",
          f"- Huella de la evidencia: `{huella}`", f"- Puntaje: {puntaje} de 100 (umbral {rubrica.UMBRAL})", f"- Nota: {nota(puntaje):.1f}", f"- Resultado: {resultado}", "",
          "| ID | Criterio | Peso | Puntos | Evidencia |", "|---|---|---|---|---|"]
     for c in rubrica.CRITERIOS:
@@ -126,7 +137,8 @@ def escribir(resultados, puntos, puntaje, fallan_nc, resultado, con_docker, sin_
           "- Que el tiempo de la demo sea el de una persona real: es una estimacion con 130 palabras por minuto.",
           "- Que los criterios no compensables sean los definitivos: son una propuesta que el validador debe confirmar.",
           "- Lo que solo confirma el evaluador (NC-3 y la parte de datos simulados de NC-4).",
-          "- Que el modelo sea real: es simulado."]
+          "- Que el modelo sea real: la corrida uso el simulado (mock)." if proveedor == "mock" else
+          f"- Que {proveedor} responda siempre igual: el modelo real no es determinista y las pruebas automaticas usan mock."]
     if not con_docker:
         L.append("- Lo que viva en los contenedores: este informe se genero sin Docker.")
     (RAIZ / "docs" / "gate3.md").write_text("\n".join(L) + "\n", encoding="utf-8")
