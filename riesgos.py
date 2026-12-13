@@ -39,9 +39,10 @@ RIESGOS = [
      "evidencia": ["tests/test_indexacion_rag.py::test_el_proveedor_externo_no_recibe_datos_personales_ni_inyecciones"]},
     {"id": "R-04", "descripcion": "Respuesta con un dato que el material no respalda (alucinación o fuente no citada en la lista de fuentes)",
      "inherente": (2, 3), "residual": (2, 3), "estado": "parcial",
-     "mitigacion": "Prompt que limita al contexto y exige NO_ENCONTRADO; se eliminan citas a archivos no recuperados; no hay comprobación de fundamentación en la salida (LIM-02, LIM-04)",
-     "supervision": "Revisión humana de respuestas sin cita antes de usar un modelo real",
-     "evidencia": ["tests/test_indexacion_rag.py::test_cita_inventada_se_elimina_y_se_deja_la_real", "tests/test_api.py::test_fuera_del_material_no_inventa_cita"]},
+     "mitigacion": "Prompt que limita al contexto y exige NO_ENCONTRADO; se eliminan citas a archivos no recuperados; la comprobación de fundamentación (servicio/cadena.py) elimina las oraciones sin respaldo léxico en el contexto, y fuentes trae solo lo citado; la comprobación es léxica y no detecta una paráfrasis que cambie el sentido (LIM-04)",
+     "supervision": "Revisión humana de los eventos oraciones_sin_respaldo en logs/ y de una muestra de respuestas de DeepSeek antes de cada entrega",
+     "evidencia": ["tests/test_indexacion_rag.py::test_cita_inventada_se_elimina_y_se_deja_la_real", "tests/test_api.py::test_fuera_del_material_no_inventa_cita",
+                   "tests/test_cadena.py::test_oracion_inventada_se_elimina_y_queda_lo_respaldado", "tests/test_cadena.py::test_fuentes_solo_las_citadas"]},
     {"id": "R-05", "descripcion": "Credencial filtrada al repositorio o a la imagen",
      "inherente": (1, 3), "residual": (1, 1), "estado": "verificada",
      "mitigacion": ".env fuera de Git y de la imagen (.dockerignore), proveedor mock por defecto, escáner buscar_secretos.py",
@@ -122,7 +123,7 @@ def documento():
         f"{tabla_md()}\n\n"
         f"Total: {len(RIESGOS)} riesgos. Mayor riesgo residual ({maximo_residual()}, {nivel(maximo_residual())}): {', '.join(altos)}.\n\n"
         "Riesgo residual: el filtro de inyección es por patrones y no detecta una orden disfrazada (LIM-03); "
-        "la respuesta no pasa por una comprobación de fundamentación (LIM-04) y la lista de fuentes puede incluir archivos que el texto no cita (LIM-02). "
+        "la comprobación de fundamentación de la salida es léxica y deja pasar una paráfrasis que cambie el sentido con las mismas palabras (LIM-04). "
         "La defensa de fondo es la indexación supervisada por una persona (D-04).\n"
     )
 

@@ -10,7 +10,7 @@
 
 - Origen: la API devuelve las fuentes recuperadas y el modelo simulado cita solo las frases que extrae (observado: la pregunta sobre la moda devuelve también `geometria_transformaciones.md`).
 - Riesgo: R-04. El estudiante podría creer que esa fuente respalda la respuesta.
-- Decisión: pendiente; mejora sería devolver solo las fuentes citadas en el texto.
+- Decisión: resuelta el 2026-12-13. `fuentes` trae solo los archivos que la respuesta cita (`src/rag.py`, prueba `tests/test_cadena.py::test_fuentes_solo_las_citadas`). Se mantiene el identificador para no romper las referencias.
 
 ## LIM-03. El filtro de inyección es por patrones
 
@@ -18,11 +18,11 @@
 - Riesgo: R-09. Una orden redactada de otra forma (por ejemplo, con guiones entre letras o en otro idioma) no se detecta.
 - Decisión: aceptada con la indexación supervisada como defensa de fondo.
 
-## LIM-04. No se comprueba que la respuesta esté respaldada por el contexto
+## LIM-04. La comprobación de fundamentación de la salida es léxica
 
-- Origen: no existe comprobación de fundamentación en la salida. Con el modelo simulado la respuesta son frases del contexto, pero DeepSeek redacta y podría agregar contenido que el material no trae.
+- Origen: desde el 2026-12-13, `servicio/cadena.py` compara cada oración de la respuesta con el contexto recuperado y elimina las que tienen poco respaldo (menos del 40 % de sus palabras con contenido); si no queda nada respaldado, responde "no encontré". Compara palabras, no significado: una paráfrasis que cambie el sentido usando las mismas palabras del material pasa, y una redacción muy libre de DeepSeek podría perder una oración correcta.
 - Riesgo: R-04.
-- Decisión: aceptada con mitigación parcial (el prompt limita al contexto y exige `NO_ENCONTRADO`; se eliminan las citas a archivos no recuperados); la comprobación de fundamentación queda pendiente.
+- Decisión: aceptada con mitigación parcial (prompt limitado al contexto, citas a archivos no recuperados eliminadas, comprobación léxica en la salida y evento `oraciones_sin_respaldo` en los logs para revisión humana). La mejora siguiente sería una comprobación semántica (embeddings reales o un segundo modelo como juez).
 
 ## LIM-05. El modelo real es un servicio externo y el corpus de la demo es propio
 
@@ -34,4 +34,4 @@
 
 - Origen: no se generó el PNG en este entorno.
 - Riesgo: ninguno de seguridad; afecta la presentación.
-- Decisión: exportarlo desde `docs/diagrama_gate3.md` antes de la defensa.
+- Decisión: resuelta el 2026-12-13. `docs/diagrama_gate3.png` se exportó desde `docs/diagrama_gate3.md`; si el diagrama cambia, hay que volver a exportarlo.

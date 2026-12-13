@@ -4,6 +4,7 @@ import os
 import re
 from pathlib import Path
 
+from servicio.cadena import comprobar_fundamentacion
 from src.cliente import crear_proveedor
 from src.indexacion import CARPETA_CORPUS, CARPETA_CORPUS_VERSIONADO, CARPETA_INDICE, abrir_indice, contar, indexar
 from src.rag import ServicioRAG
@@ -44,7 +45,7 @@ class Servicio:
         ruta = ruta_consumo or os.getenv("LOG_DIR")
         ruta = Path(ruta) / "consumo.jsonl" if ruta and not str(ruta).endswith(".jsonl") else ruta
         kwargs = {"ruta_consumo": ruta} if ruta else {}
-        self.rag = ServicioRAG(self.almacen, self.proveedor, **kwargs)
+        self.rag = ServicioRAG(self.almacen, self.proveedor, verificador=comprobar_fundamentacion, **kwargs)
 
     def salud(self):
         return {"estado": "ok", "proveedor": self.proveedor.nombre, "fragmentos_indexados": contar(self.almacen)}

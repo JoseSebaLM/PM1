@@ -24,6 +24,7 @@ load_dotenv(RAIZ / ".env")
 from langgraph.types import Command  # noqa: E402
 
 from src.indexacion import CARPETA_CORPUS, CARPETA_CORPUS_VERSIONADO, CARPETA_INDICE, abrir_indice, contar, indexar  # noqa: E402
+from servicio.cadena import comprobar_fundamentacion  # noqa: E402
 from src.rag import ServicioRAG  # noqa: E402
 from src.recuperacion import evaluar_recuperacion, guardar_evaluacion  # noqa: E402
 from src.supervision import crear_supervision  # noqa: E402
@@ -93,7 +94,7 @@ def main(argumentos):
     if "--evaluar" in argumentos:
         return evaluar(almacen)
     pregunta = " ".join(argumentos) or PREGUNTA_DE_EJEMPLO
-    resultado = ServicioRAG(almacen).responder(pregunta)
+    resultado = ServicioRAG(almacen, verificador=comprobar_fundamentacion).responder(pregunta)
     print("---")
     print("respuesta final:", resultado["respuesta"])
     print("fuentes:", ", ".join(resultado["fuentes"]) or "(ninguna)")
