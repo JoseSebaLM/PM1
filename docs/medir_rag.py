@@ -32,7 +32,7 @@ CASOS = [c for conjunto in CONJUNTOS.values() for c in conjunto]
 
 resultados = {"recuperacion": [], "flujo": {}}
 for tamano in (300, 500, 800):
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         docs = indexacion.cargar_corpus("corpus")
         almacen = indexacion.abrir_indice(tmp)
         fragmentos = indexacion.fragmentar(docs, tamano=tamano, solape=60)
@@ -43,7 +43,7 @@ for tamano in (300, 500, 800):
                 resultados["recuperacion"].append({"conjunto": nombre, "tamano_fragmento": tamano, "k": k, "fragmentos": len(fragmentos),
                                                    "precision": r["precision_media"], "exhaustividad": r["exhaustividad_media"]})
 
-with tempfile.TemporaryDirectory() as tmp:
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     almacen, _, _ = indexacion.indexar("corpus", tmp + "/i")
     proveedor = crear_proveedor()
     servicio = ServicioRAG(almacen, proveedor, ruta_consumo=tmp + "/consumo.jsonl")

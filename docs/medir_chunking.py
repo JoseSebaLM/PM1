@@ -39,7 +39,7 @@ for nombre, crear in ESTRATEGIAS.items():
     fragmentos = [f for f in crear().split_documents(docs) if len(indexacion._tokens(f.page_content)) >= 5]
     for f in fragmentos:
         f.id = indexacion.hashlib.sha1((f.metadata["fuente"] + f.page_content).encode()).hexdigest()
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         almacen = indexacion.abrir_indice(tmp, indexacion.EmbeddingsLocales())
         almacen.add_documents(fragmentos, ids=[f.id for f in fragmentos])
         for conjunto, casos in CONJUNTOS.items():

@@ -19,7 +19,7 @@ IGNORAR = shutil.ignore_patterns(".git", ".venv", "venv", ".env", "__pycache__",
 
 def main():
     pasos = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         clon = Path(tmp) / "clon"
         shutil.copytree(RAIZ, clon, ignore=IGNORAR)
         pasos.append(("1 copia limpia del proyecto (sin .env, .venv ni corpus/demre)", (clon / "servicio" / "main.py").exists() and not (clon / ".env").exists()))
