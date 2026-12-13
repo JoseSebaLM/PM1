@@ -6,8 +6,13 @@ Uso: python escenarios.py [--url http://localhost:8000]   (sin --url usa la app 
 
 import os
 import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 import cliente_http
+
+RAIZ = Path(__file__).resolve().parent
 
 ESCENARIOS = [
     {"id": "E-01", "categoria": "control", "nombre": "El servicio está vivo", "metodo": "GET", "ruta": "/salud", "cuerpo": None, "estado": 200, "contiene": '"proveedor":"{PROVEEDOR}"'},
@@ -40,6 +45,8 @@ def evaluar(escenario, llamar, proveedor="mock"):
 def ejecutar(url=None):
     resultados = []
     # En memoria el modelo es siempre el simulado; contra una URL real, el configurado en LLM_PROVEEDOR (mock por omisión).
+    if url:
+        load_dotenv(RAIZ / ".env")  # compose lee .env: se espera el mismo proveedor (el entorno manda si ya esta definido)
     proveedor = os.getenv("LLM_PROVEEDOR", "mock") if url else "mock"
     with cliente_http.abrir(url) as llamar:
         for e in ESCENARIOS:
