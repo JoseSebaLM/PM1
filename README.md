@@ -89,7 +89,7 @@ Resumen (detalle, alternativas y costos en [docs/decisiones.md](docs/decisiones.
 
 ## Limitaciones
 
-Detalle en [docs/limitaciones.md](docs/limitaciones.md): la búsqueda no reconoce sinónimos (LIM-01); `fuentes` puede listar archivos que el texto no cita (LIM-02); el filtro de inyección es por patrones (LIM-03); no hay comprobación de fundamentación en la salida (LIM-04); el modelo real es un servicio externo y el corpus de la demo es propio (LIM-05); el diagrama no está como imagen (LIM-06). Riesgos: [docs/matriz_riesgos.md](docs/matriz_riesgos.md). Estado del Gate: `docs/gate3.md` (se genera con el verificador).
+Detalle en [docs/limitaciones.md](docs/limitaciones.md): la búsqueda no reconoce sinónimos (LIM-01); `fuentes` ya trae solo lo citado (LIM-02, resuelta); el filtro de inyección es por patrones (LIM-03); la comprobación de fundamentación de la salida (`servicio/cadena.py`) es léxica, no semántica (LIM-04); el modelo real es un servicio externo y el corpus de la demo es propio (LIM-05); el diagrama ya está como imagen en `docs/diagrama_gate3.png` (LIM-06, resuelta). Riesgos: [docs/matriz_riesgos.md](docs/matriz_riesgos.md). Estado del Gate: `docs/gate3.md` (se genera con el verificador).
 
 ## Pruebas
 

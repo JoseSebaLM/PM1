@@ -8,8 +8,9 @@ flowchart LR
     V --> F[2. Filtro de entrada]
     F --> R[3. Recuperación Chroma por hashing]
     R --> M[4. Modelo DeepSeek o mock]
-    M --> A
+    M --> G[5. Fundamentación de la salida]
+    G --> A
     R --- C[(corpus/semilla)]
 ```
 
-Una banda recorre las cuatro capas: un contrato en cada borde y errores con la misma forma (D-03). El PNG no se generó: ver LIM-06.
+Una banda recorre las cuatro capas y la comprobación de salida (LIM-04): un contrato en cada borde y errores con la misma forma (D-03). Imagen para la presentación: [diagrama_gate3.png](diagrama_gate3.png), exportada desde este Mermaid (LIM-06, resuelta).

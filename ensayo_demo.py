@@ -86,7 +86,7 @@ def tiempo_estimado():
 
 def ejecutar():
     resultados = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         procesos = []
         try:
             procesos = [levantar(PUERTO_SIMULADO, "mock", tmp), levantar(PUERTO_SIN_MODELO, "gemini", tmp)]

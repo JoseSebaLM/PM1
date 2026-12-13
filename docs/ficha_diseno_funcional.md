@@ -4,7 +4,7 @@
 
 Cada estudiante de preuniversitario que prepara la PAES M1 estudiando solo acumula unas 10 dudas de materia por semana (supuesto de trabajo, por confirmar con el preuniversitario) y no tiene a quién preguntarlas: busca en material disperso, a razón de unos 15 minutos por duda, sin saber si lo que encuentra corresponde al temario. Quien guía el proyecto es el preuniversitario de Jose, que necesita una forma de responder esas dudas con material revisado.
 
-Lo que se promete: una respuesta breve con la fuente del material revisado de donde sale, en menos de 2 segundos, y que diga "no encontré" en vez de inventar. Lo que no promete: resolver ejercicios, ni usar un modelo de lenguaje real en esta versión (el modelo es simulado).
+Lo que se promete: una respuesta breve con la fuente del material revisado de donde sale, en menos de 2 segundos, y que diga "no encontré" en vez de inventar. Lo que no promete: resolver ejercicios. La demo usa un modelo de lenguaje real (DeepSeek); el modelo simulado queda por omisión para las pruebas y como respaldo sin red ni costo.
 
 ## 2. Requerimientos
 
@@ -19,7 +19,7 @@ Lo que se promete: una respuesta breve con la fuente del material revisado de do
 **No funcionales (medibles)**
 
 - RNF-1. Al menos 9 de 10 preguntas del conjunto de prueba reciben una respuesta con una fuente citada (se mide en `docs/matriz_pruebas.md`).
-- RNF-2. Cada petición responde en menos de 2,0 segundos con el modelo simulado, con el índice ya creado.
+- RNF-2. Cada petición responde en menos de 2,0 segundos con el modelo simulado, con el índice ya creado (con DeepSeek se midió cerca de 1 segundo, que depende de la red).
 - RNF-3. Ninguna respuesta de error filtra lo que envió el usuario ni detalles internos (0 casos en las pruebas de la API).
 - RNF-4. La solución se levanta con un solo comando (`docker compose up -d --build --wait`) y arranca sana en menos de 90 segundos en una máquina con la imagen ya construida.
 
@@ -28,8 +28,8 @@ Lo que se promete: una respuesta breve con la fuente del material revisado de do
 | Categoría | Contenido |
 |---|---|
 | Imprescindible | API con 3 rutas, respuesta con fuente, filtro de inyección, errores uniformes, modelo simulado por omisión, contenedor y compose, pruebas automáticas |
-| Deseable | Interfaz web mínima, medición de recuperación sobre la semilla, informe del Gate generado |
-| Fuera de esta versión | Modelo de lenguaje real, embeddings de un modelo, indexación por HTTP (se hace por línea de comandos con aprobación humana), usuarios y sesiones, corpus oficial del DEMRE |
+| Deseable | Modelo real DeepSeek para la demo, comprobación de fundamentación de la salida, interfaz web mínima, medición de recuperación sobre la semilla, informe del Gate generado |
+| Fuera de esta versión | Embeddings de un modelo, comprobación semántica de fundamentación, indexación por HTTP (se hace por línea de comandos con aprobación humana), usuarios y sesiones, corpus oficial del DEMRE |
 
 ## 4. Criterios de aceptación
 
@@ -45,7 +45,7 @@ Lo que se promete: una respuesta breve con la fuente del material revisado de do
 
 ## 5. Hitos y arquitectura
 
-**Arquitectura.** Una petición pasa por cuatro capas: validación del contrato (pydantic), filtro de entrada (rechaza órdenes hostiles), recuperación léxica sobre el índice Chroma con embeddings por hashing, y modelo simulado que extrae frases del contexto. La respuesta sale con sus fuentes y un `trace_id`. El diagrama está en `docs/diagrama_gate3.md`.
+**Arquitectura.** Una petición pasa por cuatro capas: validación del contrato (pydantic), filtro de entrada (rechaza órdenes hostiles), recuperación léxica sobre el índice Chroma con embeddings por hashing, y modelo (DeepSeek en la demo; el simulado, que extrae frases del contexto, en las pruebas y como respaldo). A la salida, una comprobación de fundamentación elimina las oraciones que el contexto no respalda. La respuesta sale solo con las fuentes que cita y un `trace_id`. El diagrama está en `docs/diagrama_gate3.md`.
 
 **Hitos**
 

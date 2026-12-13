@@ -47,7 +47,9 @@ def resultado(respuesta, fuentes, trace_id, costo=0.0, error=False):
 
 
 class ServicioRAG:
-    def __init__(self, almacen=None, proveedor=None, k=2, ruta_consumo=RUTA_CONSUMO, esperar=time.sleep):
+    def __init__(self, almacen=None, proveedor=None, k=2, ruta_consumo=RUTA_CONSUMO, esperar=time.sleep, verificador=None):
+        """verificador(texto, contexto) -> (texto_respaldado, n_descartadas): comprobación de fundamentación opcional (servicio/cadena.py)."""
+        self.verificador = verificador
         self.almacen = almacen or abrir_indice(CARPETA_INDICE)
         self.proveedor = proveedor or crear_proveedor()
         self.k = k
@@ -79,15 +81,20 @@ class ServicioRAG:
                 return resultado(RESPUESTA_SIN_CONTEXTO, [], trace_id)
 
             version, sistema = cargar_prompt()
-            usuario = f"<contexto>\n{formatear_contexto(limpios)}\n</contexto>\n\nPregunta: {pregunta}"
+            contexto = formatear_contexto(limpios)
+            usuario = f"<contexto>\n{contexto}\n</contexto>\n\nPregunta: {pregunta}"
             salida = con_reintento(lambda: self.proveedor.generar(sistema, usuario), dormir=self.esperar)
 
             texto = salida["texto"].strip()
             if not texto or texto.upper().startswith(SENAL_NO_ENCONTRADO):
                 texto, fuentes = RESPUESTA_NO_ENCONTRADO, []  # no se inventa una cita cuando el material no alcanza
+            elif self.verificador and not (respaldado := self._fundamentar(texto, contexto)):
+                texto, fuentes = RESPUESTA_NO_ENCONTRADO, []  # nada de la respuesta se apoya en el material (LIM-04)
             else:
-                fuentes = sorted({d.metadata["fuente"] for d in limpios})
-                texto = normalizar_citas(texto, fuentes)  # criterio no compensable 2: toda respuesta con contenido cita
+                texto = respaldado if self.verificador else texto
+                recuperadas = sorted({d.metadata["fuente"] for d in limpios})
+                texto = normalizar_citas(texto, recuperadas)  # criterio no compensable 2: toda respuesta con contenido cita
+                fuentes = [f for f in recuperadas if f in texto]  # LIM-02: solo las fuentes que la respuesta cita
 
             costo = calcular_costo(self.proveedor, salida["tokens_entrada"], salida["tokens_salida"])
             registro = obs.evento(
@@ -102,6 +109,12 @@ class ServicioRAG:
             return resultado(RESPUESTA_ERROR, [], trace_id, error=True)
         finally:
             obs.trace_id_var.reset(token)
+
+    def _fundamentar(self, texto, contexto):
+        respaldado, descartadas = self.verificador(texto, contexto)
+        if descartadas:
+            obs.evento("oraciones_sin_respaldo", n=descartadas, queda_respuesta=bool(respaldado))
+        return respaldado
 
     def _guardar_consumo(self, registro):
         """Guarda el consumo; si falla, la respuesta ya generada no se pierde."""

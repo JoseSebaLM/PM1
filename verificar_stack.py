@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import httpx
+from dotenv import load_dotenv
 
 RAIZ = Path(__file__).resolve().parent
 
@@ -15,6 +16,7 @@ def compose(*args):
 
 
 def main():
+    load_dotenv(RAIZ / ".env")  # compose lee .env: el verificador debe esperar el mismo proveedor (el entorno manda si ya esta definido)
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         print("FALLA    Docker no responde: abre Docker Desktop y repite")
         print("0 de 1 comprobaciones cumplidas")

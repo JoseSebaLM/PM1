@@ -1,6 +1,7 @@
 """Cliente HTTP común para los scripts de pruebas: contra una URL real (httpx) o contra la app en memoria (TestClient)."""
 
 import contextlib
+import gc
 import json
 import tempfile
 from pathlib import Path
@@ -36,10 +37,16 @@ def abrir(url=None):
     from servicio.main import crear_app
     from src.cliente import ProveedorMock
 
-    with tempfile.TemporaryDirectory() as tmp:
+    # En Windows, Chroma deja abierto data_level0.bin hasta que se libera el objeto (WinError 32 al borrar la carpeta):
+    # se sueltan las referencias, se fuerza el recolector y, si aun asi queda algo tomado, no se interrumpe la verificacion.
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         servicio = Servicio(indice=Path(tmp) / "indice", proveedor=ProveedorMock(), ruta_consumo=Path(tmp) / "consumo.jsonl")
-        with TestClient(crear_app(servicio), raise_server_exceptions=False) as c:
-            yield lambda metodo, ruta, cuerpo=None: _a_respuesta(c.request(metodo, ruta, json=cuerpo))
+        try:
+            with TestClient(crear_app(servicio), raise_server_exceptions=False) as c:
+                yield lambda metodo, ruta, cuerpo=None: _a_respuesta(c.request(metodo, ruta, json=cuerpo))
+        finally:
+            del servicio
+            gc.collect()
 
 
 def _a_respuesta(r):

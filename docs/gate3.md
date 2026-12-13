@@ -1,21 +1,22 @@
 # Informe del Gate 3 (generado)
 
-- Fecha: 2026-12-12 19:32
+- Fecha: 2026-12-13 03:27
 - Modo: con Docker
-- Huella de la evidencia: `672ea102d192`
-- Puntaje: 96.4 de 100 (umbral 60)
-- Nota: 6.7
+- Modelo en el stack: SIMULADO (mock)
+- Huella de la evidencia: `e7fa732e0438`
+- Puntaje: 100.0 de 100 (umbral 60)
+- Nota: 7.0
 - Resultado: APRUEBA
 
 | ID | Criterio | Peso | Puntos | Evidencia |
 |---|---|---|---|---|
 | C1 | Problema, requerimientos y arquitectura | 10 | 10.0 | ficha 9/9, decisiones 6/6 |
 | C2 | Funcionamiento end-to-end | 25 | 25.0 | frio 5/5, demo 8/8, stack 5/5, ejecucion 5/5 |
-| C3 | Integracion IA, orquestacion y RAG | 15 | 13.9 | mitigaciones 6/7, ia 67/67 |
+| C3 | Integracion IA, orquestacion y RAG | 15 | 15.0 | mitigaciones 8/8, ia 67/67 |
 | C4 | Backend FastAPI y Docker | 15 | 15.0 | servicio 12/12, api_md 1/1, dockerfile 7/7, compose 7/7 |
-| C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 96/96, matriz 6/6, parciales 5/5 |
+| C5 | QA, pruebas y evaluacion de calidad | 10 | 10.0 | pytest 103/103, matriz 6/6, parciales 5/5 |
 | C6 | Seguridad, riesgos y trazabilidad | 10 | 10.0 | riesgos 6/6, secretos 10/10, registro 6/6 |
-| C7 | Documentacion tecnica | 5 | 2.5 | readme 8/8, transferencia 0/1 |
+| C7 | Documentacion tecnica | 5 | 5.0 | readme 8/8, transferencia 3/3 |
 | C8 | Demo y defensa tecnica | 10 | 10.0 | guion 9/9, demo 8/8, respaldo 8/8 |
 
 | ID | No compensable | Estado |
@@ -31,4 +32,4 @@
 - Que el tiempo de la demo sea el de una persona real: es una estimacion con 130 palabras por minuto.
 - Que los criterios no compensables sean los definitivos: son una propuesta que el validador debe confirmar.
 - Lo que solo confirma el evaluador (NC-3 y la parte de datos simulados de NC-4).
-- Que el modelo sea real: es simulado.
+- Que el modelo sea real: la corrida uso el simulado (mock).

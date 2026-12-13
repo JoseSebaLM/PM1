@@ -1,5 +1,5 @@
-"""Comprueba las mitigaciones de IA que PM1 sí implementa. La comprobación de fundamentación en la salida NO existe (LIM-04)
-y se cuenta como no cumplida: es el pendiente más importante antes de usar un modelo real."""
+"""Comprueba las mitigaciones de IA que PM1 implementa, cada una con la prueba que la demuestra. La comprobación de
+fundamentación de la salida (servicio/cadena.py) es léxica: sus límites están en LIM-04."""
 
 import subprocess
 import sys
@@ -13,6 +13,7 @@ MITIGACIONES = [
     ("sin material, no se inventa una cita", "tests/test_indexacion_rag.py::test_pregunta_fuera_del_material_no_inventa_cita"),
     ("modelo caído no tumba el servicio", "tests/test_indexacion_rag.py::test_fallo_del_proveedor_no_tumba_el_servicio"),
     ("modelo real sin clave falla a la vista (503)", "tests/test_api.py::test_modelo_real_sin_llave_responde_503"),
+    ("comprobación de fundamentación de la salida (servicio/cadena.py)", "tests/test_cadena.py"),
 ]
 
 
@@ -21,8 +22,8 @@ def main():
     for nombre, id_prueba in MITIGACIONES:
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", id_prueba], cwd=RAIZ, capture_output=True)
         resultados.append((nombre, r.returncode == 0))
-    existe = (RAIZ / "servicio" / "cadena.py").exists()
-    resultados.append(("comprobación de fundamentación de la salida (servicio/cadena.py): NO IMPLEMENTADA, ver LIM-04", existe))
+    usada = "comprobar_fundamentacion" in (RAIZ / "servicio" / "logica.py").read_text(encoding="utf-8")
+    resultados.append(("la API aplica la comprobación de fundamentación a cada respuesta", (RAIZ / "servicio" / "cadena.py").exists() and usada))
     for nombre, ok in resultados:
         print(("cumplida " if ok else "FALLA    ") + nombre)
     cumplidas = sum(ok for _, ok in resultados)

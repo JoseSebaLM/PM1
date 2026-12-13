@@ -27,7 +27,7 @@
 - Las preguntas de DEMRE se construyen con una frase-clave del propio documento, guardada fuera de Git en `corpus/demre/frases_clave.json` (`docs/construir_casos_demre.py`); las fuentes pertinentes son todos los documentos que contienen la frase. Es un método reproducible pero simple: mide si se encuentra el texto exacto, no si la respuesta es buena.
 - La precisión de la semilla es baja porque las pruebas DEMRE también hablan de los mismos temas y compiten en la búsqueda; esos fragmentos pueden ser pertinentes aunque no figuren en la lista de fuentes esperadas.
 - La búsqueda es léxica (embeddings por hashing, sin red): falla con sinónimos o variantes ("dura" frente a "duración"). Con un modelo de embeddings real debería mejorar; es la primera mejora a probar cuando haya llave.
-- El modelo simulado extrae frases del contexto y no redacta: sirve para probar el flujo, no para evaluar calidad de respuestas. La calidad redactada solo se observa con DeepSeek, y aún no hay una evaluación sistemática de fundamentación (LIM-04).
+- El modelo simulado extrae frases del contexto y no redacta: sirve para probar el flujo, no para evaluar calidad de respuestas. La calidad redactada solo se observa con DeepSeek, y la comprobación de fundamentación de la salida es léxica, no semántica (LIM-04).
 - Las corridas de costo y latencia de `docs/medicion_rag.json` declaran en su campo `modo` con qué proveedor se midieron (`mock` = simulado, `deepseek` = real); la proyección a otros proveedores usa tarifas referenciales.
 
 ## Auditoría externa previa a la entrega (2026-11-27)
