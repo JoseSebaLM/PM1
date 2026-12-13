@@ -1,7 +1,7 @@
 # Registro de ejecución
 
 <!-- AUTOMATICO -->
-Fecha: 2026-12-13 03:26. Commit: 80f3111. Modelo: SIMULADO (mock), ver docs/respaldos.md.
+Fecha: 2026-12-13 00:38. Commit: 4eebcfa. Modelo: REAL (deepseek), ver docs/respaldos.md.
 
 | ID | Categoría | Escenario | Estado | Resultado |
 |---|---|---|---|---|
@@ -22,9 +22,10 @@ Fecha: 2026-12-13 03:26. Commit: 80f3111. Modelo: SIMULADO (mock), ver docs/resp
 13 de 13 escenarios cumplidos.
 <!-- /AUTOMATICO -->
 
+
 ## Observaciones (a mano)
 
-- Qué se vio al correrlo: los 13 escenarios cumplieron por HTTP contra el contenedor, con el modelo simulado (Linux, Docker 29.9.3; la hora del registro está en UTC, 00:26 en Chile). La pregunta sobre la moda ya devuelve solo `pye_posicion.md` en `fuentes` (antes traía también `geometria_transformaciones.md`, LIM-02). La corrida anterior, del 2026-12-12 sobre el commit `f233219`, usó DeepSeek real y también cumplió 13 de 13; la revisión cruzada de Pablo repitió esa prueba en Windows con DeepSeek y obtuvo lo mismo.
+- Qué se vio al correrlo: los 13 escenarios cumplieron por HTTP contra el contenedor, con DeepSeek real, en el equipo de José con Linux y Docker 29.10.2 (00:38, hora de Chile). La pregunta sobre la moda ya devuelve solo `pye_posicion.md` en `fuentes` (antes traía también `geometria_transformaciones.md`, LIM-02). La corrida anterior, del 2026-12-12 sobre el commit `f233219`, usó DeepSeek real y también cumplió 13 de 13; la revisión cruzada de Pablo repitió esa prueba en Windows con DeepSeek y obtuvo lo mismo.
 
 ## Qué cambió desde la última vez
 
@@ -35,6 +36,5 @@ Fecha: 2026-12-13 03:26. Commit: 80f3111. Modelo: SIMULADO (mock), ver docs/resp
 
 ## Pendientes
 
-- Antes de la defensa: con `LLM_PROVEEDOR=deepseek` y la clave en `.env`, repetir `python registrar_ejecucion.py` y `python verificar_gate3.py --con-docker --escribir` para dejar la evidencia con el modelo real.
 - Confirmar en Windows que `python verificar_gate3.py --con-docker` ya no falla por WinError 32.
 - Comprobación de fundamentación semántica (LIM-04) y búsqueda por sinónimos (LIM-01).

@@ -1,8 +1,8 @@
 # Informe del Gate 3 (generado)
 
-- Fecha: 2026-12-13 03:27
+- Fecha: 2026-12-13 00:41
 - Modo: con Docker
-- Modelo en el stack: SIMULADO (mock)
+- Modelo en el stack: REAL (deepseek)
 - Huella de la evidencia: `e7fa732e0438`
 - Puntaje: 100.0 de 100 (umbral 60)
 - Nota: 7.0
@@ -32,4 +32,4 @@
 - Que el tiempo de la demo sea el de una persona real: es una estimacion con 130 palabras por minuto.
 - Que los criterios no compensables sean los definitivos: son una propuesta que el validador debe confirmar.
 - Lo que solo confirma el evaluador (NC-3 y la parte de datos simulados de NC-4).
-- Que el modelo sea real: la corrida uso el simulado (mock).
+- Que deepseek responda siempre igual: el modelo real no es determinista y las pruebas automaticas usan mock.
