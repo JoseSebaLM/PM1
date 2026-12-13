@@ -1,7 +1,7 @@
 # Registro de ejecución
 
 <!-- AUTOMATICO -->
-Fecha: 2026-12-12 19:23. Commit: f233219. Modelo: REAL (deepseek), ver docs/respaldos.md.
+Fecha: 2026-12-13 03:23. Commit: ba4d704. Modelo: SIMULADO (mock), ver docs/respaldos.md.
 
 | ID | Categoría | Escenario | Estado | Resultado |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Fecha: 2026-12-12 19:23. Commit: f233219. Modelo: REAL (deepseek), ver docs/resp
 
 13 de 13 escenarios cumplidos.
 <!-- /AUTOMATICO -->
+
 
 
 
